@@ -1,0 +1,258 @@
+{
+  "id": "call-20261204-002034-895e",
+  "room": "call-20261204-002034-895e",
+  "version": "v1",
+  "source": "eval",
+  "scenario": "reschedule",
+  "fault": null,
+  "started_at": "2026-12-04T00:20:36",
+  "duration_s": 81.42,
+  "outcome": "completed",
+  "load_avg": 16.5,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 0.925,
+      "agent_end_s": 4.477,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 702,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, I'm Dana Whitfield. I need to reschedule my cleaning appointment. I currently have it for Tuesday at 10 in the morning. Would it be possible to move it to Thursday afternoon after 1?\n",
+      "user_start_s": 16.651,
+      "user_end_s": 28.89,
+      "agent_text": "I can help with that. Let me check our availability for Thursday afternoon.",
+      "interrupted": false,
+      "agent_start_s": 31.062,
+      "agent_end_s": 35.317,
+      "stages": {
+        "eou_ms": 1149,
+        "stt_ms": 1149,
+        "hook_ms": 0,
+        "llm_ttft_ms": 397,
+        "llm_ttfs_ms": 479,
+        "tts_ttfb_ms": 538,
+        "e2e_ms": 2172
+      },
+      "llm": [
+        {
+          "start_s": 30.045,
+          "ttft_ms": 397,
+          "duration_ms": 557,
+          "prompt_tokens": 522,
+          "completion_tokens": 16,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "user_text": "Okay, thank you.\n",
+      "user_start_s": 41.103,
+      "user_end_s": 42.14,
+      "agent_text": "We have openings at one p.m., two p.m., three p.m., and four p.m. on Thursday. Which of those would work best for you?",
+      "interrupted": false,
+      "agent_start_s": 45.115,
+      "agent_end_s": 52.742,
+      "stages": {
+        "eou_ms": 990,
+        "stt_ms": 989,
+        "hook_ms": 0,
+        "llm_ttft_ms": 146,
+        "llm_ttfs_ms": 411,
+        "tts_ttfb_ms": 1075,
+        "e2e_ms": 2975
+      },
+      "llm": [
+        {
+          "start_s": 43.13,
+          "ttft_ms": 486,
+          "duration_ms": 490,
+          "prompt_tokens": 552,
+          "completion_tokens": 16,
+          "cancelled": false
+        },
+        {
+          "start_s": 43.628,
+          "ttft_ms": 145,
+          "duration_ms": 486,
+          "prompt_tokens": 635,
+          "completion_tokens": 41,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "find_slots",
+          "args": {
+            "day": "thursday"
+          },
+          "output": {
+            "day": "thursday",
+            "free": [
+              "09:00",
+              "10:00",
+              "11:00",
+              "13:00",
+              "14:00",
+              "15:00",
+              "16:00"
+            ]
+          },
+          "error": null,
+          "start_s": 43.616,
+          "ms": 4
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 3,
+      "user_text": "One o'clock works perfectly for me.\n",
+      "user_start_s": 59.004,
+      "user_end_s": 60.991,
+      "agent_text": "Got it. I will move your cleaning to Thursday at one p.m.",
+      "interrupted": false,
+      "agent_start_s": 62.897,
+      "agent_end_s": 66.47,
+      "stages": {
+        "eou_ms": 1021,
+        "stt_ms": 1020,
+        "hook_ms": 0,
+        "llm_ttft_ms": 411,
+        "llm_ttfs_ms": 477,
+        "tts_ttfb_ms": 407,
+        "e2e_ms": 1907
+      },
+      "llm": [
+        {
+          "start_s": 62.013,
+          "ttft_ms": 411,
+          "duration_ms": 588,
+          "prompt_tokens": 695,
+          "completion_tokens": 17,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 4,
+      "user_text": "Thanks so much for helping me with that.\n",
+      "user_start_s": 69.902,
+      "user_end_s": 71.938,
+      "agent_text": "You are very welcome. Is there anything else I can do for you today?",
+      "interrupted": false,
+      "agent_start_s": 73.638,
+      "agent_end_s": 77.403,
+      "stages": {
+        "eou_ms": 941,
+        "stt_ms": 939,
+        "hook_ms": 0,
+        "llm_ttft_ms": 369,
+        "llm_ttfs_ms": 437,
+        "tts_ttfb_ms": 322,
+        "e2e_ms": 1700
+      },
+      "llm": [
+        {
+          "start_s": 72.879,
+          "ttft_ms": 369,
+          "duration_ms": 538,
+          "prompt_tokens": 730,
+          "completion_tokens": 17,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.218,
+      "state": "listening"
+    },
+    {
+      "t_s": 0.925,
+      "state": "speaking"
+    },
+    {
+      "t_s": 4.478,
+      "state": "listening"
+    },
+    {
+      "t_s": 30.076,
+      "state": "thinking"
+    },
+    {
+      "t_s": 31.062,
+      "state": "speaking"
+    },
+    {
+      "t_s": 35.317,
+      "state": "listening"
+    },
+    {
+      "t_s": 43.134,
+      "state": "thinking"
+    },
+    {
+      "t_s": 45.115,
+      "state": "speaking"
+    },
+    {
+      "t_s": 52.743,
+      "state": "listening"
+    },
+    {
+      "t_s": 62.018,
+      "state": "thinking"
+    },
+    {
+      "t_s": 62.897,
+      "state": "speaking"
+    },
+    {
+      "t_s": 66.471,
+      "state": "listening"
+    },
+    {
+      "t_s": 72.884,
+      "state": "thinking"
+    },
+    {
+      "t_s": 73.638,
+      "state": "speaking"
+    },
+    {
+      "t_s": 77.404,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 81.423,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}

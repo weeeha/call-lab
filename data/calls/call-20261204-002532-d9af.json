@@ -1,0 +1,204 @@
+{
+  "id": "call-20261204-002532-d9af",
+  "room": "call-20261204-002532-d9af",
+  "version": "v1",
+  "source": "eval",
+  "scenario": "calendar-down",
+  "fault": "tool_error",
+  "started_at": "2026-12-04T00:25:34",
+  "duration_s": 72.44,
+  "outcome": "degraded",
+  "load_avg": 15.5,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 1.899,
+      "agent_end_s": 5.45,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 1564,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, I'd like to book a checkup. My name is Jordan Patel.\n",
+      "user_start_s": 14.06,
+      "user_end_s": 17.747,
+      "agent_text": "I can help with that. What day would you like to come in?",
+      "interrupted": false,
+      "agent_start_s": 20.015,
+      "agent_end_s": 22.862,
+      "stages": {
+        "eou_ms": 1021,
+        "stt_ms": 1008,
+        "hook_ms": 0,
+        "llm_ttft_ms": 456,
+        "llm_ttfs_ms": 536,
+        "tts_ttfb_ms": 704,
+        "e2e_ms": 2267
+      },
+      "llm": [
+        {
+          "start_s": 18.783,
+          "ttft_ms": 447,
+          "duration_ms": 609,
+          "prompt_tokens": 495,
+          "completion_tokens": 16,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "user_text": "I'm hoping for Friday morning.\n",
+      "user_start_s": 25.711,
+      "user_end_s": 27.449,
+      "agent_text": "I am sorry. I am having a little trouble checking our schedule right now, so could you please hold for a moment?",
+      "interrupted": false,
+      "agent_start_s": 29.73,
+      "agent_end_s": 36.239,
+      "stages": {
+        "eou_ms": 1007,
+        "stt_ms": 1005,
+        "hook_ms": 0,
+        "llm_ttft_ms": 169,
+        "llm_ttfs_ms": 216,
+        "tts_ttfb_ms": 492,
+        "e2e_ms": 2280
+      },
+      "llm": [
+        {
+          "start_s": 28.457,
+          "ttft_ms": 557,
+          "duration_ms": 561,
+          "prompt_tokens": 528,
+          "completion_tokens": 15,
+          "cancelled": false
+        },
+        {
+          "start_s": 29.022,
+          "ttft_ms": 168,
+          "duration_ms": 410,
+          "prompt_tokens": 561,
+          "completion_tokens": 29,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "find_slots",
+          "args": {
+            "day": "friday"
+          },
+          "output": null,
+          "error": "calendar unavailable (seeded fault: tool_error)",
+          "start_s": 29.014,
+          "ms": 5
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 3,
+      "user_text": "Oh, okay. If you can't fit me in, could you call me back? My number is 514-555-0137.\n",
+      "user_start_s": 51.765,
+      "user_end_s": 60.695,
+      "agent_text": "I understand. I will take your number and call you back as soon as I have that information.",
+      "interrupted": false,
+      "agent_start_s": 63.053,
+      "agent_end_s": 68.384,
+      "stages": {
+        "eou_ms": 1039,
+        "stt_ms": 1035,
+        "hook_ms": 0,
+        "llm_ttft_ms": 317,
+        "llm_ttfs_ms": 366,
+        "tts_ttfb_ms": 951,
+        "e2e_ms": 2357
+      },
+      "llm": [
+        {
+          "start_s": 61.737,
+          "ttft_ms": 315,
+          "duration_ms": 521,
+          "prompt_tokens": 636,
+          "completion_tokens": 21,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.328,
+      "state": "listening"
+    },
+    {
+      "t_s": 1.9,
+      "state": "speaking"
+    },
+    {
+      "t_s": 5.45,
+      "state": "listening"
+    },
+    {
+      "t_s": 18.825,
+      "state": "thinking"
+    },
+    {
+      "t_s": 20.015,
+      "state": "speaking"
+    },
+    {
+      "t_s": 22.862,
+      "state": "listening"
+    },
+    {
+      "t_s": 28.465,
+      "state": "thinking"
+    },
+    {
+      "t_s": 29.73,
+      "state": "speaking"
+    },
+    {
+      "t_s": 36.239,
+      "state": "listening"
+    },
+    {
+      "t_s": 61.744,
+      "state": "thinking"
+    },
+    {
+      "t_s": 63.053,
+      "state": "speaking"
+    },
+    {
+      "t_s": 68.384,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 72.444,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}
