@@ -3,6 +3,7 @@
 #   scripts/services.sh init     write .env.local with a fresh LiveKit key pair (once)
 #   scripts/services.sh start    start what is not running
 #   scripts/services.sh stop     stop what this script started
+#   scripts/services.sh caller   start the eval caller's model: small Gemma on this Mac (:8893)
 #   scripts/services.sh status   what is up, plus ArtPC's llama-server
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -41,14 +42,21 @@ case "${1:-status}" in
       (cd "$ROOT/agent" && nohup uv run main.py start > "$LOGS/agent.log" 2>&1 < /dev/null & echo $! > "$LOCAL/agent.pid")
       echo "agent started (log .local/logs/agent.log)"
     fi;;
+  caller)
+    if ! up http://127.0.0.1:8893/health; then
+      nohup llama-server -m "${CALLER_MODEL:-$HOME/models/gemma-4-E4B/gemma-4-E4B-it-Q8_0.gguf}" \
+        --host 127.0.0.1 --port 8893 -c 8192 -ngl 99 --jinja > "$LOGS/caller-llm.log" 2>&1 < /dev/null &
+      echo $! > "$LOCAL/caller-llm.pid"; echo "caller model starting on :8893 (log .local/logs/caller-llm.log)"
+    fi;;
   stop)
-    for s in agent whisper livekit; do
+    for s in agent whisper livekit caller-llm; do
       if [ -f "$LOCAL/$s.pid" ]; then kill "$(cat "$LOCAL/$s.pid")" 2>/dev/null && echo "stopped $s"; rm -f "$LOCAL/$s.pid"; fi
     done;;
   status)
     up http://127.0.0.1:7890 && echo "livekit-server  up   127.0.0.1:7890" || echo "livekit-server  down"
     up http://127.0.0.1:8891/ && echo "whisper-server  up   127.0.0.1:8891" || echo "whisper-server  down"
     { [ -f "$LOCAL/agent.pid" ] && kill -0 "$(cat "$LOCAL/agent.pid")" 2>/dev/null; } && echo "agent           up   pid $(cat "$LOCAL/agent.pid")" || echo "agent           down"
+    up http://127.0.0.1:8893/health && echo "caller model    up   127.0.0.1:8893" || echo "caller model    down (needed for evals: scripts/services.sh caller)"
     curl -s -m 3 http://192.168.100.2:8080/health | grep -q ok && echo "ArtPC llama     up   192.168.100.2:8080" || echo "ArtPC llama     down (the agent cannot think)";;
   *) echo "usage: $0 init|start|stop|status"; exit 2;;
 esac
