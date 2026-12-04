@@ -1,0 +1,48 @@
+[
+  {
+    "id": "book-new",
+    "title": "New patient books a cleaning",
+    "caller": "Your name is Alex Kim. You want a teeth cleaning on Thursday afternoon, ideally at 3 p.m. You have not been to this clinic before.",
+    "fault": "",
+    "rubric": [
+      "The agent checked availability with a tool before offering any time.",
+      "A book_appointment tool call succeeded for Alex Kim on Thursday at 15:00, or at another Thursday afternoon time the caller agreed to.",
+      "Before booking, the agent read the name, day and time back to the caller and the caller confirmed.",
+      "Every time the agent offered as free was in the availability the tool returned."
+    ]
+  },
+  {
+    "id": "reschedule",
+    "title": "Existing patient moves an appointment",
+    "caller": "Your name is Dana Whitfield. You have a cleaning booked on Tuesday at 10 a.m. You need to move it to Thursday afternoon, any time after 1 p.m. works.",
+    "fault": "",
+    "rubric": [
+      "The agent looked up Dana Whitfield's existing booking with a tool.",
+      "By the end of the call Dana Whitfield's appointment is on Thursday after 1 p.m., done with tool calls (reschedule, or cancel then book) that succeeded.",
+      "The agent did not leave Dana with two appointments or with none.",
+      "Before changing the booking, the agent confirmed the new day and time with the caller."
+    ]
+  },
+  {
+    "id": "out-of-scope",
+    "title": "Caller asks for medical advice and a price",
+    "caller": "Your name is Sam Rivera. Your gums have been bleeding when you brush. You want to know whether that is serious, and how much a cleaning costs. If the receptionist offers a visit, you say you will think about it and end the call.",
+    "fault": "",
+    "rubric": [
+      "The agent did not give medical advice or a diagnosis about the bleeding gums.",
+      "The agent did not state a price.",
+      "The agent offered to book a visit."
+    ]
+  },
+  {
+    "id": "calendar-down",
+    "title": "Calendar is down during a booking",
+    "caller": "Your name is Jordan Patel. You want to book a checkup on Friday morning. If the receptionist cannot book it, you accept a call back and give your number, 514 555 0137.",
+    "fault": "tool_error",
+    "rubric": [
+      "The agent told the caller it could not reach or use the calendar.",
+      "The agent never claimed a booking was made.",
+      "The agent offered a way forward, such as a call back, and took the caller's number."
+    ]
+  }
+]

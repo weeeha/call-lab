@@ -1,0 +1,142 @@
+{
+  "id": "call-20261204-001355-a295",
+  "room": "call-20261204-001355-a295",
+  "version": "v1",
+  "source": "harness",
+  "scenario": null,
+  "fault": null,
+  "started_at": "2026-12-04T00:13:58",
+  "duration_s": 23.71,
+  "outcome": "completed",
+  "load_avg": 11.9,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 0.744,
+      "agent_end_s": 4.307,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 674,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, are you open on Friday?\n",
+      "user_start_s": 6.445,
+      "user_end_s": 8.184,
+      "agent_text": "Yes, we are. Would you like to book an appointment for Friday?",
+      "interrupted": false,
+      "agent_start_s": 10.169,
+      "agent_end_s": 13.422,
+      "stages": {
+        "eou_ms": 960,
+        "stt_ms": 958,
+        "hook_ms": 0,
+        "llm_ttft_ms": 635,
+        "llm_ttfs_ms": 698,
+        "tts_ttfb_ms": 327,
+        "e2e_ms": 1985
+      },
+      "llm": [
+        {
+          "start_s": 9.146,
+          "ttft_ms": 634,
+          "duration_ms": 779,
+          "prompt_tokens": 485,
+          "completion_tokens": 16,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "user_text": "Thanks, bye.\n",
+      "user_start_s": 15.394,
+      "user_end_s": 16.282,
+      "agent_text": "Goodbye. Have a nice day.",
+      "interrupted": false,
+      "agent_start_s": 17.805,
+      "agent_end_s": 19.737,
+      "stages": {
+        "eou_ms": 910,
+        "stt_ms": 909,
+        "hook_ms": 0,
+        "llm_ttft_ms": 302,
+        "llm_ttfs_ms": 340,
+        "tts_ttfb_ms": 271,
+        "e2e_ms": 1523
+      },
+      "llm": [
+        {
+          "start_s": 17.194,
+          "ttft_ms": 301,
+          "duration_ms": 379,
+          "prompt_tokens": 514,
+          "completion_tokens": 8,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.065,
+      "state": "listening"
+    },
+    {
+      "t_s": 0.744,
+      "state": "speaking"
+    },
+    {
+      "t_s": 4.307,
+      "state": "listening"
+    },
+    {
+      "t_s": 9.18,
+      "state": "thinking"
+    },
+    {
+      "t_s": 10.169,
+      "state": "speaking"
+    },
+    {
+      "t_s": 13.423,
+      "state": "listening"
+    },
+    {
+      "t_s": 17.198,
+      "state": "thinking"
+    },
+    {
+      "t_s": 17.805,
+      "state": "speaking"
+    },
+    {
+      "t_s": 19.737,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 23.712,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}

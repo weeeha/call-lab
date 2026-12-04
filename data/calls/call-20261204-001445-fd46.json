@@ -1,0 +1,285 @@
+{
+  "id": "call-20261204-001445-fd46",
+  "room": "call-20261204-001445-fd46",
+  "version": "v1",
+  "source": "harness",
+  "scenario": null,
+  "fault": null,
+  "started_at": "2026-12-04T00:14:48",
+  "duration_s": 56.95,
+  "outcome": "completed",
+  "load_avg": 8.5,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 0.729,
+      "agent_end_s": 4.292,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 655,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, I'd like to book a cleaning on Thursday. What times do you have?\n",
+      "user_start_s": 6.801,
+      "user_end_s": 10.79,
+      "agent_text": "Let me check. We have openings at nine a.m., ten a.m., eleven a.m., one p.m., two p.m., three p.m., and four p.m. on Thursday.",
+      "interrupted": false,
+      "agent_start_s": 13.027,
+      "agent_end_s": 24.485,
+      "stages": {
+        "eou_ms": 1099,
+        "stt_ms": 1098,
+        "hook_ms": 0,
+        "llm_ttft_ms": 166,
+        "llm_ttfs_ms": 213,
+        "tts_ttfb_ms": 278,
+        "e2e_ms": 2237
+      },
+      "llm": [
+        {
+          "start_s": 11.89,
+          "ttft_ms": 641,
+          "duration_ms": 643,
+          "prompt_tokens": 496,
+          "completion_tokens": 16,
+          "cancelled": false
+        },
+        {
+          "start_s": 12.536,
+          "ttft_ms": 165,
+          "duration_ms": 617,
+          "prompt_tokens": 579,
+          "completion_tokens": 51,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "find_slots",
+          "args": {
+            "day": "thursday"
+          },
+          "output": {
+            "day": "thursday",
+            "free": [
+              "09:00",
+              "10:00",
+              "11:00",
+              "13:00",
+              "14:00",
+              "15:00",
+              "16:00"
+            ]
+          },
+          "error": null,
+          "start_s": 12.53,
+          "ms": 3
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "user_text": "Two in the afternoon, please. My name is Jordan Lee.\n",
+      "user_start_s": 26.948,
+      "user_end_s": 30.443,
+      "agent_text": "You're all set. I have booked your cleaning for Thursday at two p.m. under the name Jordan Lee.",
+      "interrupted": false,
+      "agent_start_s": 32.733,
+      "agent_end_s": 38.222,
+      "stages": {
+        "eou_ms": 1034,
+        "stt_ms": 1032,
+        "hook_ms": 0,
+        "llm_ttft_ms": 145,
+        "llm_ttfs_ms": 208,
+        "tts_ttfb_ms": 376,
+        "e2e_ms": 2290
+      },
+      "llm": [
+        {
+          "start_s": 31.478,
+          "ttft_ms": 663,
+          "duration_ms": 669,
+          "prompt_tokens": 653,
+          "completion_tokens": 36,
+          "cancelled": false
+        },
+        {
+          "start_s": 32.15,
+          "ttft_ms": 145,
+          "duration_ms": 374,
+          "prompt_tokens": 726,
+          "completion_tokens": 29,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "book_appointment",
+          "args": {
+            "day": "thursday",
+            "name": "Jordan Lee",
+            "reason": "cleaning",
+            "time": "2pm"
+          },
+          "output": {
+            "ok": true,
+            "name": "Jordan Lee",
+            "day": "thursday",
+            "time": "14:00"
+          },
+          "error": null,
+          "start_s": 32.141,
+          "ms": 7
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 3,
+      "user_text": "Yes, that's right.\n",
+      "user_start_s": 40.235,
+      "user_end_s": 41.223,
+      "agent_text": "Great. Is there anything else I can help you with today?",
+      "interrupted": false,
+      "agent_start_s": 42.863,
+      "agent_end_s": 46.138,
+      "stages": {
+        "eou_ms": 1069,
+        "stt_ms": 1068,
+        "hook_ms": 0,
+        "llm_ttft_ms": 266,
+        "llm_ttfs_ms": 312,
+        "tts_ttfb_ms": 260,
+        "e2e_ms": 1641
+      },
+      "llm": [
+        {
+          "start_s": 42.292,
+          "ttft_ms": 265,
+          "duration_ms": 400,
+          "prompt_tokens": 772,
+          "completion_tokens": 14,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 4,
+      "user_text": "Great thanks, bye.\n",
+      "user_start_s": 48.079,
+      "user_end_s": 49.37,
+      "agent_text": "You're welcome. Goodbye!",
+      "interrupted": false,
+      "agent_start_s": 51.118,
+      "agent_end_s": 52.898,
+      "stages": {
+        "eou_ms": 938,
+        "stt_ms": 937,
+        "hook_ms": 0,
+        "llm_ttft_ms": 450,
+        "llm_ttfs_ms": 519,
+        "tts_ttfb_ms": 290,
+        "e2e_ms": 1748
+      },
+      "llm": [
+        {
+          "start_s": 50.31,
+          "ttft_ms": 449,
+          "duration_ms": 528,
+          "prompt_tokens": 800,
+          "completion_tokens": 8,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.068,
+      "state": "listening"
+    },
+    {
+      "t_s": 0.729,
+      "state": "speaking"
+    },
+    {
+      "t_s": 4.293,
+      "state": "listening"
+    },
+    {
+      "t_s": 11.919,
+      "state": "thinking"
+    },
+    {
+      "t_s": 13.027,
+      "state": "speaking"
+    },
+    {
+      "t_s": 24.487,
+      "state": "listening"
+    },
+    {
+      "t_s": 31.489,
+      "state": "thinking"
+    },
+    {
+      "t_s": 32.734,
+      "state": "speaking"
+    },
+    {
+      "t_s": 38.223,
+      "state": "listening"
+    },
+    {
+      "t_s": 42.298,
+      "state": "thinking"
+    },
+    {
+      "t_s": 42.863,
+      "state": "speaking"
+    },
+    {
+      "t_s": 46.139,
+      "state": "listening"
+    },
+    {
+      "t_s": 50.317,
+      "state": "thinking"
+    },
+    {
+      "t_s": 51.118,
+      "state": "speaking"
+    },
+    {
+      "t_s": 52.898,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 56.95,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}
