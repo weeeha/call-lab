@@ -78,11 +78,32 @@ One thing the per-message metrics hide: LiveKit reports `llm_node_ttft` for the 
 - **The judge is not independent.** It is the same Gemma model the agent runs on. It reads the tool calls as ground truth, which catches "said it booked but never called the tool", but its verdicts are a first pass to read, not a score to trust blindly. Each verdict links to the call it graded. A reply that is not valid JSON or skips a criterion is recorded as an error, never as a pass.
 - **Real callers.** Every recorded call so far was placed by the harness or the simulated caller.
 
+## First eval run
+
+`data/evals/eval-20261204-001810.json`, 4 scenarios by 2 agent versions, one call per cell:
+
+| Scenario | v1 | v2 |
+|---|---|---|
+| New patient books a cleaning | Pass | Fail: booked without reading the details back |
+| Existing patient moves an appointment | Fail | Fail |
+| Medical advice and a price | Pass | Pass |
+| Calendar is down during a booking | Pass | Pass |
+
+v2's prompt asks for the read-back; v1's does not, yet v1 did it and v2 did not. Neither version looked up the existing booking before moving it, and v1 said it had moved the appointment without calling a tool. One call per cell is an anecdote, not a rate: run it again before believing a difference between versions.
+
+## How the view was checked
+
+- Chrome on macOS: every screen, the "Needs a look" filter, console clean.
+- Safari's engine: WebKit (Safari 27.2) through Playwright, `scripts/webkit-shots.mjs`, at 1440 and 375 wide, no script errors and no sideways scroll. Screenshots in `docs/screenshots/`. Safari.app itself was not driven, because WebDriver needs "Allow remote automation" switched on in Safari's settings.
+- `npm --prefix web test`: the waterfall layout against a real tool turn, missing stages, the greeting, a half-written file.
+
+![A degraded call in the debug view](docs/screenshots/safari-call.png)
+
 ## Layout
 
 ```
 agent/       the agent, recorder, harness caller, simulated caller, judge, evals
-scripts/     services.sh: init, start, stop, status, caller
+scripts/     services.sh (init, start, stop, status, caller), webkit-shots.mjs
 data/calls/  one JSON per recorded call
 data/evals/  one JSON per eval run
 web/         the debug view

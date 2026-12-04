@@ -27,6 +27,7 @@ export function useJson<T>(url: string | null, version: number): Loaded<T> {
   return state;
 }
 
-export const seconds = (ms: number) => `${(ms / 1000).toFixed(ms < 10000 ? 2 : 1)} s`;
+export const secondsValue = (ms: number) => (ms / 1000).toFixed(ms < 10000 ? 2 : 1);
+export const seconds = (ms: number) => `${secondsValue(ms)} s`;
 export const clock = (iso: string) => iso.replace("T", " ").slice(0, 19);
 export const msText = (ms: number) => `${ms.toLocaleString("en-US")} ms`;

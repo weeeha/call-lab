@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { clock, msText, seconds, useJson } from "../lib/api";
+import { clock, msText, seconds, secondsValue, useJson } from "../lib/api";
 import { turnSegments, type Segment, type SegmentKind, type Waterfall } from "../lib/stages";
 import type { Call, CallSummary, Skipped, Turn } from "../lib/types";
 import { LoadError, Loading, OutcomeWord, SkippedFiles } from "./parts";
@@ -188,9 +188,9 @@ function Legend() {
   return (
     <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2" aria-label="Stage colours">
       {items.map(([k, label]) => (
-        <li key={k} className="flex items-center gap-1.5"><span className={`inline-block size-2.5 rounded-sm ${STAGE_BG[k]}`} />{label}</li>
+        <li key={k} className="flex items-center gap-2"><span className={`inline-block size-3 rounded ${STAGE_BG[k]}`} />{label}</li>
       ))}
-      <li className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-sm bg-fail" />Failed tool call</li>
+      <li className="flex items-center gap-2"><span className="inline-block size-3 rounded bg-fail" />Failed tool call</li>
     </ul>
   );
 }
@@ -231,13 +231,13 @@ function Bar({ w, scale }: { w: Waterfall; scale: number }) {
   return (
     <figure>
       <figcaption className="text-sm text-ink-2">
-        {w.total_ms != null ? <>Reply started <span className="font-mono text-ink">{seconds(w.total_ms)}</span> after the caller stopped</> : "The agent never started a reply"}
+        {w.total_ms != null ? <>Reply started <span className="font-mono text-ink">{secondsValue(w.total_ms)}</span> s after the caller stopped</> : "The agent never started a reply"}
       </figcaption>
       <div className="relative mt-2 h-5 rounded bg-raised" role="img"
         aria-label={w.segments.map((s) => `${s.label} ${s.ms} ms`).join(", ")}>
         {w.segments.map((s, i) => (
           <div key={i} title={`${s.label}: ${msText(s.ms)}`}
-            className={`absolute inset-y-0 rounded-sm ${s.failed ? "bg-fail" : STAGE_BG[s.kind]}`}
+            className={`absolute inset-y-0 rounded ${s.failed ? "bg-fail" : STAGE_BG[s.kind]}`}
             style={{ left: pct(s.start_ms), width: `max(2px, ${pct(s.ms)})` }} />
         ))}
       </div>
