@@ -1,0 +1,9 @@
+.env.local
+.local/
+**/.venv/
+**/__pycache__/
+node_modules/
+web/dist/
+*.json.tmp
+.DS_Store
+.vercel
