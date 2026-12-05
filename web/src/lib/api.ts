@@ -31,3 +31,6 @@ export const secondsValue = (ms: number) => (ms / 1000).toFixed(ms < 10000 ? 2 :
 export const seconds = (ms: number) => `${secondsValue(ms)} s`;
 export const clock = (iso: string) => iso.replace("T", " ").slice(0, 19);
 export const msText = (ms: number) => `${ms.toLocaleString("en-US")} ms`;
+export const shortClock = (iso: string) => `${iso.slice(5, 10)} ${iso.slice(11, 16)}`;
+export const smoothScroll = (): ScrollBehavior =>
+  matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";

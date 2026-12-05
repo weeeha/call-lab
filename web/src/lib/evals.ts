@@ -30,3 +30,17 @@ export function criterionSummary(cell: EvalResult[], index: number) {
     : undefined;
   return { graded: graded.length, passed, example };
 }
+
+export interface Miss extends CriterionExample { version: string }
+
+/** The first call that missed a criterion, looking through the versions in the run's own order. */
+export function firstMiss(results: EvalResult[], scenario: string, versions: string[], index: number): Miss | undefined {
+  for (const version of versions) {
+    const hit = cellResults(results, scenario, version).find((r) => r.criteria[index] && !r.criteria[index].pass);
+    if (hit) return { version, run: hit.run ?? 1, reason: hit.criteria[index].reason, callId: hit.call_id };
+  }
+  return undefined;
+}
+
+export type MarkKind = "pass" | "fail" | "error";
+export const markKind = (pass: boolean | null | undefined): MarkKind => (pass === true ? "pass" : pass === false ? "fail" : "error");

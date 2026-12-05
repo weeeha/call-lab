@@ -49,7 +49,7 @@ npm --prefix web install
 npm --prefix web run dev      # http://localhost:5287
 ```
 
-Tests: `cd agent && uv run pytest` (recorder, clinic tools, judge) and `npm --prefix web test` (waterfall layout, loader).
+Tests: `cd agent && uv run pytest` (recorder, clinic tools, judge) and `npm --prefix web test` (stage layout, call tape, eval cells, loader).
 
 ## What is measured
 
@@ -80,7 +80,7 @@ One thing the per-message metrics hide: LiveKit reports `llm_node_ttft` for the 
 
 ## Eval results
 
-![The eval matrix: pass rates per scenario and version, then each criterion with the first miss](docs/screenshots/safari-evals.png)
+![The eval table: one mark per call for each scenario and agent version, then each criterion with its first miss](docs/screenshots/safari-evals.png)
 
 `data/evals/eval-20261204-191053.json`: 4 scenarios by 2 agent versions, 3 calls per cell, 24 calls.
 
@@ -102,13 +102,14 @@ The run was started with `--repeat 5`. The LLM machine went offline during round
 
 ## How the view was checked
 
-- Chrome on macOS: every screen, the "Needs a look" filter, console clean.
+- Chrome on macOS: every screen, the "Needs a look" filter, the run selector, links from an eval mark to its call, a call id that does not exist; console clean. Headless Chrome at 375 and 1280 wide for contrast, focus rings, tap targets and layout that moves on hover or focus.
 - Safari's engine: WebKit (Safari 27.2) through Playwright, `scripts/webkit-shots.mjs`, at 1440 and 375 wide, no script errors and no sideways scroll. Screenshots in `docs/screenshots/`. Safari.app itself was not driven, because WebDriver needs "Allow remote automation" switched on in Safari's settings.
-- `npm --prefix web test`: the waterfall layout against a real tool turn, missing stages, the greeting, a half-written file.
+- `npm --prefix web test`: the stage layout against a real tool turn, missing stages, the greeting, the call tape and its axis, eval cells with repeated calls, a half-written file.
+- The screen uses five text sizes (12, 14, 16, 22, 44) and one accent colour, lime, which always means audio the caller hears.
 
-![The call list and a degraded call: a seeded tool failure, the agent's reply, per-stage timing](docs/screenshots/safari-calls.png)
+![The call list, one tick per reply, and a degraded call: the failed tool is the headline, the tape shows who had the floor](docs/screenshots/safari-calls.png)
 
-![One call's turn waterfall: end of turn, LLM, tool call, speech to first audio](docs/screenshots/safari-call.png)
+![One call, reply by reply: end of turn, LLM, tool call and speech on one time scale, up to first audio](docs/screenshots/safari-call.png)
 
 ## Layout
 

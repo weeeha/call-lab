@@ -81,6 +81,7 @@ export interface CallSummary {
   outcome: Outcome;
   turns: number;
   slowest_reply_ms: number | null;
+  replies_ms: number[]; // every timed reply in the call, in turn order
   tool_errors: number;
   errors: number;
 }
