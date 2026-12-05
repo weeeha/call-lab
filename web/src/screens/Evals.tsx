@@ -70,6 +70,7 @@ function RunView({ run }: { run: EvalRun }) {
         A call passes only when the judge passes every one of its criteria; a judge that could not answer is an error,
         not a pass.
       </p>
+      {run.note && <p className="mt-2 max-w-[75ch] text-ink-2">Note: {run.note}</p>}
 
       <table className="mt-5 w-full max-w-3xl text-left">
         <thead className="text-sm text-ink-3">

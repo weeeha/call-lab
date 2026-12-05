@@ -114,5 +114,6 @@ export interface EvalRun {
   repeat?: number; // calls per scenario and version
   scenarios: { id: string; title: string; rubric: string[]; fault: string }[];
   load_avg_start: number | null;
+  note?: string; // what went wrong during the run, written by hand after it
   results: EvalResult[];
 }

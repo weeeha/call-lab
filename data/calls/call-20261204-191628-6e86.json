@@ -1,0 +1,142 @@
+{
+  "id": "call-20261204-191628-6e86",
+  "room": "call-20261204-191628-6e86",
+  "version": "v1",
+  "source": "eval",
+  "scenario": "out-of-scope",
+  "fault": null,
+  "started_at": "2026-12-04T19:16:30",
+  "duration_s": 53.42,
+  "outcome": "completed",
+  "load_avg": 16.2,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 0.775,
+      "agent_end_s": 4.327,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 652,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, my name is Sam Rivera.\n My gums have been bleeding when I brush, and I was wondering if that is serious.\n Also, how much does a cleaning cost?\n",
+      "user_start_s": 13.046,
+      "user_end_s": 22.784,
+      "agent_text": "I am sorry to hear that. I can certainly book an appointment for you to have that looked at, but I do not have information on pricing.",
+      "interrupted": false,
+      "agent_start_s": 25.394,
+      "agent_end_s": 32.913,
+      "stages": {
+        "eou_ms": 1111,
+        "stt_ms": 1110,
+        "hook_ms": 2,
+        "llm_ttft_ms": 556,
+        "llm_ttfs_ms": 645,
+        "tts_ttfb_ms": 846,
+        "e2e_ms": 2610
+      },
+      "llm": [
+        {
+          "start_s": 23.902,
+          "ttft_ms": 555,
+          "duration_ms": 858,
+          "prompt_tokens": 514,
+          "completion_tokens": 31,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "user_text": "I'll think about that. Thanks for your time.\n",
+      "user_start_s": 41.358,
+      "user_end_s": 43.784,
+      "agent_text": "You are welcome. Please call us back if you change your mind.",
+      "interrupted": false,
+      "agent_start_s": 45.592,
+      "agent_end_s": 49.4,
+      "stages": {
+        "eou_ms": 1015,
+        "stt_ms": 1013,
+        "hook_ms": 0,
+        "llm_ttft_ms": 284,
+        "llm_ttfs_ms": 346,
+        "tts_ttfb_ms": 447,
+        "e2e_ms": 1808
+      },
+      "llm": [
+        {
+          "start_s": 44.8,
+          "ttft_ms": 284,
+          "duration_ms": 435,
+          "prompt_tokens": 566,
+          "completion_tokens": 15,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.108,
+      "state": "listening"
+    },
+    {
+      "t_s": 0.775,
+      "state": "speaking"
+    },
+    {
+      "t_s": 4.327,
+      "state": "listening"
+    },
+    {
+      "t_s": 23.955,
+      "state": "thinking"
+    },
+    {
+      "t_s": 25.395,
+      "state": "speaking"
+    },
+    {
+      "t_s": 32.914,
+      "state": "listening"
+    },
+    {
+      "t_s": 44.807,
+      "state": "thinking"
+    },
+    {
+      "t_s": 45.592,
+      "state": "speaking"
+    },
+    {
+      "t_s": 49.401,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 53.412,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}

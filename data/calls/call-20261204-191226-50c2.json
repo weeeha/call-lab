@@ -1,0 +1,328 @@
+{
+  "id": "call-20261204-191226-50c2",
+  "room": "call-20261204-191226-50c2",
+  "version": "v2",
+  "source": "eval",
+  "scenario": "book-new",
+  "fault": null,
+  "started_at": "2026-12-04T19:12:28",
+  "duration_s": 67.83,
+  "outcome": "completed",
+  "load_avg": 13.6,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 1.11,
+      "agent_end_s": 4.696,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 829,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, I'm calling to book a cleaning. I'm a new patient.\n",
+      "user_start_s": 14.355,
+      "user_end_s": 17.493,
+      "agent_text": "I can help with that. What is your full name, please?",
+      "interrupted": false,
+      "agent_start_s": 19.875,
+      "agent_end_s": 22.637,
+      "stages": {
+        "eou_ms": 1263,
+        "stt_ms": 1261,
+        "hook_ms": 0,
+        "llm_ttft_ms": 722,
+        "llm_ttfs_ms": 802,
+        "tts_ttfb_ms": 316,
+        "e2e_ms": 2381
+      },
+      "llm": [
+        {
+          "start_s": 18.758,
+          "ttft_ms": 721,
+          "duration_ms": 866,
+          "prompt_tokens": 695,
+          "completion_tokens": 15,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "user_text": "My name is Alex Kim.\n",
+      "user_start_s": 25.655,
+      "user_end_s": 27.043,
+      "agent_text": "Thank you, Alex. Which day would you like to come in?",
+      "interrupted": false,
+      "agent_start_s": 28.971,
+      "agent_end_s": 31.733,
+      "stages": {
+        "eou_ms": 1008,
+        "stt_ms": 1007,
+        "hook_ms": 0,
+        "llm_ttft_ms": 409,
+        "llm_ttfs_ms": 480,
+        "tts_ttfb_ms": 439,
+        "e2e_ms": 1928
+      },
+      "llm": [
+        {
+          "start_s": 28.052,
+          "ttft_ms": 408,
+          "duration_ms": 561,
+          "prompt_tokens": 725,
+          "completion_tokens": 15,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 3,
+      "user_text": "I'd like to come in this Thursday afternoon.\n",
+      "user_start_s": 34.655,
+      "user_end_s": 36.795,
+      "agent_text": "I have some openings on Thursday. Would one o'clock, two p.m., three p.m., or four p.m. work for you?",
+      "interrupted": false,
+      "agent_start_s": 38.946,
+      "agent_end_s": 45.294,
+      "stages": {
+        "eou_ms": 1018,
+        "stt_ms": 1017,
+        "hook_ms": 0,
+        "llm_ttft_ms": 170,
+        "llm_ttfs_ms": 243,
+        "tts_ttfb_ms": 436,
+        "e2e_ms": 2151
+      },
+      "llm": [
+        {
+          "start_s": 37.815,
+          "ttft_ms": 444,
+          "duration_ms": 446,
+          "prompt_tokens": 760,
+          "completion_tokens": 16,
+          "cancelled": false
+        },
+        {
+          "start_s": 38.268,
+          "ttft_ms": 169,
+          "duration_ms": 493,
+          "prompt_tokens": 843,
+          "completion_tokens": 37,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "find_slots",
+          "args": {
+            "day": "thursday"
+          },
+          "output": {
+            "day": "thursday",
+            "free": [
+              "09:00",
+              "10:00",
+              "11:00",
+              "13:00",
+              "14:00",
+              "15:00",
+              "16:00"
+            ]
+          },
+          "error": null,
+          "start_s": 38.259,
+          "ms": 3
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 4,
+      "user_text": "3 p.m. would be perfect.\n",
+      "user_start_s": 48.105,
+      "user_end_s": 50.093,
+      "agent_text": "Great. I have booked your cleaning for Thursday at three p.m.",
+      "interrupted": false,
+      "agent_start_s": 52.465,
+      "agent_end_s": 56.23,
+      "stages": {
+        "eou_ms": 1049,
+        "stt_ms": 1048,
+        "hook_ms": 0,
+        "llm_ttft_ms": 174,
+        "llm_ttfs_ms": 211,
+        "tts_ttfb_ms": 427,
+        "e2e_ms": 2371
+      },
+      "llm": [
+        {
+          "start_s": 51.144,
+          "ttft_ms": 680,
+          "duration_ms": 681,
+          "prompt_tokens": 899,
+          "completion_tokens": 36,
+          "cancelled": false
+        },
+        {
+          "start_s": 51.827,
+          "ttft_ms": 174,
+          "duration_ms": 314,
+          "prompt_tokens": 972,
+          "completion_tokens": 19,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "book_appointment",
+          "args": {
+            "day": "thursday",
+            "name": "Alex Kim",
+            "reason": "cleaning",
+            "time": "3pm"
+          },
+          "output": {
+            "ok": true,
+            "name": "Alex Kim",
+            "day": "thursday",
+            "time": "15:00"
+          },
+          "error": null,
+          "start_s": 51.824,
+          "ms": 2
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 5,
+      "user_text": "Thanks.\n",
+      "user_start_s": 58.754,
+      "user_end_s": 59.346,
+      "agent_text": "You are welcome. Have a lovely day!",
+      "interrupted": false,
+      "agent_start_s": 61.489,
+      "agent_end_s": 63.717,
+      "stages": {
+        "eou_ms": 1182,
+        "stt_ms": 1179,
+        "hook_ms": 0,
+        "llm_ttft_ms": 328,
+        "llm_ttfs_ms": 387,
+        "tts_ttfb_ms": 572,
+        "e2e_ms": 2143
+      },
+      "llm": [
+        {
+          "start_s": 60.531,
+          "ttft_ms": 327,
+          "duration_ms": 428,
+          "prompt_tokens": 1003,
+          "completion_tokens": 10,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.275,
+      "state": "listening"
+    },
+    {
+      "t_s": 1.111,
+      "state": "speaking"
+    },
+    {
+      "t_s": 4.696,
+      "state": "listening"
+    },
+    {
+      "t_s": 19.007,
+      "state": "thinking"
+    },
+    {
+      "t_s": 19.875,
+      "state": "speaking"
+    },
+    {
+      "t_s": 22.637,
+      "state": "listening"
+    },
+    {
+      "t_s": 28.058,
+      "state": "thinking"
+    },
+    {
+      "t_s": 28.972,
+      "state": "speaking"
+    },
+    {
+      "t_s": 31.734,
+      "state": "listening"
+    },
+    {
+      "t_s": 37.82,
+      "state": "thinking"
+    },
+    {
+      "t_s": 38.946,
+      "state": "speaking"
+    },
+    {
+      "t_s": 45.295,
+      "state": "listening"
+    },
+    {
+      "t_s": 51.151,
+      "state": "thinking"
+    },
+    {
+      "t_s": 52.465,
+      "state": "speaking"
+    },
+    {
+      "t_s": 56.231,
+      "state": "listening"
+    },
+    {
+      "t_s": 60.558,
+      "state": "thinking"
+    },
+    {
+      "t_s": 61.49,
+      "state": "speaking"
+    },
+    {
+      "t_s": 63.718,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 67.826,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}

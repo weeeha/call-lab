@@ -1,0 +1,169 @@
+{
+  "id": "call-20261204-192820-7c5c",
+  "room": "call-20261204-192820-7c5c",
+  "version": "v2",
+  "source": "eval",
+  "scenario": "calendar-down",
+  "fault": "tool_error",
+  "started_at": "2026-12-04T19:28:22",
+  "duration_s": 74.3,
+  "outcome": "degraded",
+  "load_avg": 18.5,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 1.101,
+      "agent_end_s": 4.653,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 953,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, I'd like to book a checkup. Do you have anything open Friday morning?\n",
+      "user_start_s": 13.465,
+      "user_end_s": 17.707,
+      "agent_text": "Let me check. I will see what we have available this Friday morning.\n\n I am sorry, the calendar is not responding right now. Can I take your number and have someone call you back?",
+      "interrupted": false,
+      "agent_start_s": 20.276,
+      "agent_end_s": 34.985,
+      "stages": {
+        "eou_ms": 1159,
+        "stt_ms": 1158,
+        "hook_ms": 0,
+        "llm_ttft_ms": 504,
+        "llm_ttfs_ms": 558,
+        "tts_ttfb_ms": 851,
+        "e2e_ms": 2569
+      },
+      "llm": [
+        {
+          "start_s": 18.867,
+          "ttft_ms": 505,
+          "duration_ms": 805,
+          "prompt_tokens": 697,
+          "completion_tokens": 31,
+          "cancelled": false
+        },
+        {
+          "start_s": 23.894,
+          "ttft_ms": 329,
+          "duration_ms": 602,
+          "prompt_tokens": 750,
+          "completion_tokens": 28,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "find_slots",
+          "args": {
+            "day": "friday"
+          },
+          "output": null,
+          "error": "calendar unavailable (seeded fault: tool_error)",
+          "start_s": 19.665,
+          "ms": 8
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "user_text": "Yes, that would be great. My name is Jordan Patel, and my number is 514-555-0137. Goodbye.\n",
+      "user_start_s": 46.117,
+      "user_end_s": 56.155,
+      "agent_text": "Got it. I have your number as 514-555-0137 and we will call you back soon, Jordan Patel. Goodbye.",
+      "interrupted": false,
+      "agent_start_s": 58.688,
+      "agent_end_s": 70.333,
+      "stages": {
+        "eou_ms": 1108,
+        "stt_ms": 1107,
+        "hook_ms": 0,
+        "llm_ttft_ms": 925,
+        "llm_ttfs_ms": 985,
+        "tts_ttfb_ms": 435,
+        "e2e_ms": 2533
+      },
+      "llm": [
+        {
+          "start_s": 57.268,
+          "ttft_ms": 925,
+          "duration_ms": 1259,
+          "prompt_tokens": 818,
+          "completion_tokens": 35,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.126,
+      "state": "listening"
+    },
+    {
+      "t_s": 1.102,
+      "state": "speaking"
+    },
+    {
+      "t_s": 4.653,
+      "state": "listening"
+    },
+    {
+      "t_s": 18.922,
+      "state": "thinking"
+    },
+    {
+      "t_s": 20.277,
+      "state": "speaking"
+    },
+    {
+      "t_s": 23.892,
+      "state": "thinking"
+    },
+    {
+      "t_s": 29.21,
+      "state": "speaking"
+    },
+    {
+      "t_s": 34.986,
+      "state": "listening"
+    },
+    {
+      "t_s": 57.275,
+      "state": "thinking"
+    },
+    {
+      "t_s": 58.689,
+      "state": "speaking"
+    },
+    {
+      "t_s": 70.334,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 74.298,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}
