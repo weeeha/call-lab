@@ -99,6 +99,7 @@ export interface Criterion {
 export interface EvalResult {
   scenario: string;
   version: string;
+  run?: number; // 1 to N with evals.py --repeat N; absent in runs recorded before repeats existed
   call_id: string | null;
   pass: boolean | null;
   criteria: Criterion[];
@@ -110,6 +111,7 @@ export interface EvalRun {
   started_at: string;
   finished_at?: string;
   versions: string[];
+  repeat?: number; // calls per scenario and version
   scenarios: { id: string; title: string; rubric: string[]; fault: string }[];
   load_avg_start: number | null;
   results: EvalResult[];

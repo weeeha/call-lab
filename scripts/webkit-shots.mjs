@@ -4,6 +4,7 @@ const out = process.argv[2];
 const b = await webkit.launch();
 const errors = [];
 for (const [name, url, w] of [
+  ["calls", "http://localhost:5287/#/calls", 1440],
   ["call", "http://localhost:5287/#/calls/call-20261204-001547-9cc8", 1440],
   ["evals", "http://localhost:5287/#/evals", 1440],
   ["call-375", "http://localhost:5287/#/calls/call-20261204-001547-9cc8", 375],

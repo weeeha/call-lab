@@ -16,7 +16,7 @@ from collections.abc import Awaitable, Callable
 
 import httpx
 
-JUDGE_URL = os.getenv("JUDGE_URL", os.getenv("LLM_URL", "http://192.168.100.2:8080/v1"))
+JUDGE_URL = os.getenv("JUDGE_URL", os.getenv("LLM_URL", "http://127.0.0.1:8080/v1"))
 Ask = Callable[..., Awaitable[str]]
 
 SYSTEM = (

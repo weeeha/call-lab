@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { clock, useJson } from "../lib/api";
+import { cellResults, cellSummary, criterionSummary } from "../lib/evals";
 import type { EvalResult, EvalRun, Skipped } from "../lib/types";
 import { LoadError, Loading, SkippedFiles, Verdict } from "./parts";
 
@@ -45,8 +46,9 @@ export function EvalsScreen({ runId, version, onRead }: Props) {
 }
 
 function RunView({ run }: { run: EvalRun }) {
-  const result = (s: string, v: string) => run.results.find((r) => r.scenario === s && r.version === v);
-  const expected = run.scenarios.length * run.versions.length;
+  const cell = (s: string, v: string) => cellResults(run.results, s, v);
+  const repeat = run.repeat ?? 1;
+  const expected = run.scenarios.length * run.versions.length * repeat;
   return (
     <article>
       <h1 className="text-xl font-semibold">Which agent version handles each scenario</h1>
@@ -62,8 +64,11 @@ function RunView({ run }: { run: EvalRun }) {
         {run.versions.map((v) => {
           const rs = run.results.filter((r) => r.version === v);
           return `${v} passed ${rs.filter((r) => r.pass).length} of ${rs.length}`;
-        }).join(", ")}. A scenario passes only when the judge passes every one of its criteria; a judge that could not
-        answer is an error, not a pass.
+        }).join(", ")}. {repeat > 1
+          ? `Each scenario was called ${repeat} times per version, so a cell reads as a rate. `
+          : "One call per scenario and version: a single result is an anecdote, not a rate. "}
+        A call passes only when the judge passes every one of its criteria; a judge that could not answer is an error,
+        not a pass.
       </p>
 
       <table className="mt-5 w-full max-w-3xl text-left">
@@ -78,14 +83,9 @@ function RunView({ run }: { run: EvalRun }) {
             <tr key={s.id} className="border-b border-line">
               <td className="py-2 pr-4"><a href={`#/evals/${run.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`sc-${s.id}`)?.scrollIntoView({ behavior: "smooth" }); }}
                 className="underline decoration-line underline-offset-2 hover:decoration-ink">{s.title}</a></td>
-              {run.versions.map((v) => {
-                const r = result(s.id, v);
-                return (
-                  <td key={v} className="py-2 pr-4">
-                    {r ? <><Verdict pass={r.pass} /> <span className="text-xs text-ink-3">{tally(r)}</span></> : <span className="text-ink-3">Not run</span>}
-                  </td>
-                );
-              })}
+              {run.versions.map((v) => (
+                <td key={v} className="py-2 pr-4"><CellVerdict cell={cell(s.id, v)} /></td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -98,23 +98,20 @@ function RunView({ run }: { run: EvalRun }) {
           <div className="mt-3 grid gap-x-6 gap-y-1 md:grid-cols-(--cols)"
             style={{ "--cols": `repeat(${run.versions.length + 1}, minmax(0, 1fr))` } as CSSProperties}>
             <div className="hidden text-sm text-ink-3 md:block">Criterion</div>
-            {run.versions.map((v) => {
-              const r = result(s.id, v);
-              return (
-                <div key={v} className="hidden text-sm text-ink-3 md:block">
-                  Agent {v}{r?.call_id && <> <a href={`#/calls/${r.call_id}`} className="text-ink-2 underline decoration-line underline-offset-2 hover:text-ink">open call</a></>}
-                </div>
-              );
-            })}
+            {run.versions.map((v) => (
+              <div key={v} className="hidden text-sm text-ink-3 md:block">
+                Agent {v} <CallLinks cell={cell(s.id, v)} />
+              </div>
+            ))}
             {s.rubric.map((text, i) => (
-              <Row key={i} text={text} cells={run.versions.map((v) => ({ v, r: result(s.id, v), i }))} />
+              <Row key={i} text={text} cells={run.versions.map((v) => ({ v, cell: cell(s.id, v), i }))} />
             ))}
           </div>
-          {run.versions.map((v) => {
-            const r = result(s.id, v);
-            if (!r?.error) return null;
-            return <p key={v} className="mt-2 text-sm text-warn">Agent {v}: <span className="font-mono break-all">{r.error}</span></p>;
-          })}
+          {run.versions.flatMap((v) => cell(s.id, v).filter((r) => r.error).map((r) => (
+            <p key={`${v}-${r.run ?? 1}`} className="mt-2 text-sm text-warn">
+              Agent {v}{repeat > 1 && `, call ${r.run ?? 1}`}: <span className="font-mono break-all">{r.error}</span>
+            </p>
+          )))}
         </section>
       ))}
     </article>
@@ -126,20 +123,67 @@ function tally(r: EvalResult) {
   return `${r.criteria.filter((c) => c.pass).length} of ${r.criteria.length}`;
 }
 
-function Row({ text, cells }: { text: string; cells: { v: string; r?: EvalResult; i: number }[] }) {
+function CellVerdict({ cell }: { cell: EvalResult[] }) {
+  if (!cell.length) return <span className="text-ink-3">Not run</span>;
+  if (cell.length === 1) {
+    const r = cell[0];
+    return <><Verdict pass={r.pass} /> <span className="text-xs text-ink-3">{tally(r)}</span></>;
+  }
+  const s = cellSummary(cell);
+  return (
+    <span className={s.passed === s.calls ? "text-ink-2" : "font-semibold text-ink"}>
+      {s.passed} of {s.calls} passed
+      {s.errors > 0 && <span className="font-normal text-warn"> ({s.errors} {s.errors === 1 ? "error" : "errors"})</span>}
+    </span>
+  );
+}
+
+function CallLinks({ cell }: { cell: EvalResult[] }) {
+  const link = "text-ink-2 underline decoration-line underline-offset-2 hover:text-ink";
+  if (cell.length === 1) return cell[0].call_id ? <a href={`#/calls/${cell[0].call_id}`} className={link}>open call</a> : null;
+  return (
+    <span>
+      calls{" "}
+      {cell.map((r) => r.call_id
+        ? <a key={r.run} href={`#/calls/${r.call_id}`} className={`${link} mr-1.5 font-mono`}>{r.run ?? 1}</a>
+        : <span key={r.run} className="mr-1.5 font-mono">{r.run ?? 1}</span>)}
+    </span>
+  );
+}
+
+function Row({ text, cells }: { text: string; cells: { v: string; cell: EvalResult[]; i: number }[] }) {
   return (
     <>
       <p className="mt-3 border-t border-line pt-3 md:mt-0">{text}</p>
-      {cells.map(({ v, r, i }) => {
-        const c = r?.criteria[i];
-        return (
-          <div key={v} className="md:border-t md:border-line md:pt-3">
-            <span className="text-xs text-ink-3 md:hidden">Agent {v}: </span>
-            {c ? <><Verdict pass={c.pass} /> <span className="text-sm text-ink-2">{c.reason}</span></>
-              : <span className="text-sm text-ink-3">{r ? "Not graded" : "Not run"}</span>}
-          </div>
-        );
-      })}
+      {cells.map(({ v, cell, i }) => (
+        <div key={v} className="md:border-t md:border-line md:pt-3">
+          <span className="text-xs text-ink-3 md:hidden">Agent {v}: </span>
+          <CriterionCell cell={cell} i={i} />
+        </div>
+      ))}
+    </>
+  );
+}
+
+function CriterionCell({ cell, i }: { cell: EvalResult[]; i: number }) {
+  if (!cell.length) return <span className="text-sm text-ink-3">Not run</span>;
+  if (cell.length === 1) {
+    const c = cell[0].criteria[i];
+    return c ? <><Verdict pass={c.pass} /> <span className="text-sm text-ink-2">{c.reason}</span></>
+      : <span className="text-sm text-ink-3">Not graded</span>;
+  }
+  const s = criterionSummary(cell, i);
+  if (!s.graded || !s.example) return <span className="text-sm text-ink-3">Not graded</span>;
+  const all = s.passed === s.graded;
+  return (
+    <>
+      <span className={all ? "text-ink-2" : "font-semibold text-fail"}>{s.passed} of {s.graded}</span>{" "}
+      <span className="text-sm text-ink-2">
+        {all ? "Call" : "Missed in call"}{" "}
+        {s.example.callId
+          ? <a href={`#/calls/${s.example.callId}`} className="font-mono underline decoration-line underline-offset-2 hover:text-ink">{s.example.run}</a>
+          : <span className="font-mono">{s.example.run}</span>}: {s.example.reason}
+      </span>
     </>
   );
 }
