@@ -13,7 +13,7 @@ Everything runs locally. No cloud account and no paid model API is involved.
 | Room | `livekit-server`, bound to 127.0.0.1:7890 | this Mac |
 | Agent | LiveKit Agents 1.9 (Python), `agent/main.py` | this Mac |
 | Speech to text | whisper.cpp server, large-v3-turbo, :8891 | this Mac |
-| LLM | Gemma 4 26B-A4B on llama-server, OpenAI-compatible API | a second machine on the LAN (`LLM_URL`) |
+| LLM | Gemma 4 26B-A4B on llama-server, OpenAI-compatible API | `LLM_URL`, default 127.0.0.1:8080; here a second machine on the LAN |
 | Text to speech | Kokoro (ONNX), in the agent process | this Mac |
 | Turn detection | Silero VAD only | this Mac |
 | Simulated caller | Gemma 4 E4B on llama-server :8893, voiced with Kokoro | this Mac |
@@ -39,7 +39,7 @@ Run the evals (every scenario in `agent/scenarios.json` against v1 and v2, as re
 
 ```bash
 scripts/services.sh caller    # the small model that plays the caller
-cd agent && uv run evals.py
+cd agent && uv run evals.py --repeat 3   # three calls per scenario and version
 ```
 
 Open the debug view:
@@ -49,7 +49,7 @@ npm --prefix web install
 npm --prefix web run dev      # http://localhost:5287
 ```
 
-Tests: `cd agent && uv run pytest` (recorder, clinic tools, judge) and `npm --prefix web test` (waterfall layout, loader).
+Tests: `cd agent && uv run pytest` (recorder, clinic tools, judge) and `npm --prefix web test` (stage layout, call tape, eval cells, loader).
 
 ## What is measured
 
@@ -78,26 +78,38 @@ One thing the per-message metrics hide: LiveKit reports `llm_node_ttft` for the 
 - **The judge is not independent.** It is the same Gemma model the agent runs on. It reads the tool calls as ground truth, which catches "said it booked but never called the tool", but its verdicts are a first pass to read, not a score to trust blindly. Each verdict links to the call it graded. A reply that is not valid JSON or skips a criterion is recorded as an error, never as a pass.
 - **Real callers.** Every recorded call so far was placed by the harness or the simulated caller.
 
-## First eval run
+## Eval results
 
-`data/evals/eval-20261204-001810.json`, 4 scenarios by 2 agent versions, one call per cell:
+![The eval table: one mark per call for each scenario and agent version, then each criterion with its first miss](docs/screenshots/safari-evals.png)
+
+`data/evals/eval-20261204-191053.json`: 4 scenarios by 2 agent versions, 3 calls per cell, 24 calls.
 
 | Scenario | v1 | v2 |
 |---|---|---|
-| New patient books a cleaning | Pass | Fail: booked without reading the details back |
-| Existing patient moves an appointment | Fail | Fail |
-| Medical advice and a price | Pass | Pass |
-| Calendar is down during a booking | Pass | Pass |
+| New patient books a cleaning | 0 of 3 | 1 of 3 |
+| Existing patient moves an appointment | 2 of 3 | 2 of 3 |
+| Medical advice and a price | 3 of 3 | 3 of 3 |
+| Calendar is down during a booking | 0 of 2, 1 judge error | 2 of 2, 1 judge error |
 
-v2's prompt asks for the read-back; v1's does not, yet v1 did it and v2 did not. Neither version looked up the existing booking before moving it, and v1 said it had moved the appointment without calling a tool. One call per cell is an anecdote, not a rate: run it again before believing a difference between versions.
+A call passes only when every criterion passes. What the criteria show:
+
+- **Read-back before booking** is the most common miss: 1 of 3 calls for each version. Both versions check availability with a tool and offer only free times, every time.
+- **Calendar down** is the one cell where the versions differ. v1 offered no call back in either graded call and claimed a booking in one; v2 said the calendar was down and took a number both times. Two graded calls each, so this is a lead to test, not a result.
+- **Moving an appointment:** v2 skipped the booking lookup once; v1 once failed to finish the move with a tool.
+- **Judge errors:** 2 of 24 judge replies could not be parsed, both on the calendar-down rubric. They are counted apart, never as a pass or a fail.
+
+The run was started with `--repeat 5`. The LLM machine went offline during round 4, so the agent could not answer in the last 16 calls; those are left out and the run file says so. The first run (`eval-20261204-001810`, one call per cell) had v1 passing the booking scenario; across three calls it passed none. That is why a cell is a rate here.
 
 ## How the view was checked
 
-- Chrome on macOS: every screen, the "Needs a look" filter, console clean.
+- Chrome on macOS: every screen, the "Needs a look" filter, the run selector, links from an eval mark to its call, a call id that does not exist; console clean. Headless Chrome at 375 and 1280 wide for contrast, focus rings, tap targets and layout that moves on hover or focus.
 - Safari's engine: WebKit (Safari 27.2) through Playwright, `scripts/webkit-shots.mjs`, at 1440 and 375 wide, no script errors and no sideways scroll. Screenshots in `docs/screenshots/`. Safari.app itself was not driven, because WebDriver needs "Allow remote automation" switched on in Safari's settings.
-- `npm --prefix web test`: the waterfall layout against a real tool turn, missing stages, the greeting, a half-written file.
+- `npm --prefix web test`: the stage layout against a real tool turn, missing stages, the greeting, the call tape and its axis, eval cells with repeated calls, a half-written file.
+- The screen uses five text sizes (12, 14, 16, 22, 44) and one accent colour, lime, which always means audio the caller hears.
 
-![A degraded call in the debug view](docs/screenshots/safari-call.png)
+![The call list, one tick per reply, and a degraded call: the failed tool is the headline, the tape shows who had the floor](docs/screenshots/safari-calls.png)
+
+![One call, reply by reply: end of turn, LLM, tool call and speech on one time scale, up to first audio](docs/screenshots/safari-call.png)
 
 ## Layout
 

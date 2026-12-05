@@ -1,0 +1,99 @@
+{
+  "id": "call-20261204-192747-2853",
+  "room": "call-20261204-192747-2853",
+  "version": "v1",
+  "source": "eval",
+  "scenario": "calendar-down",
+  "fault": "tool_error",
+  "started_at": "2026-12-04T19:27:48",
+  "duration_s": 30.42,
+  "outcome": "completed",
+  "load_avg": 11.5,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 0.96,
+      "agent_end_s": 4.511,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 690,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, I'm Jordan Patel. I'd like to book a checkup for Friday morning.\n",
+      "user_start_s": 11.791,
+      "user_end_s": 16.331,
+      "agent_text": "I can help with that. Let me see what we have available for Friday morning.",
+      "interrupted": false,
+      "agent_start_s": 18.284,
+      "agent_end_s": 22.177,
+      "stages": {
+        "eou_ms": 1023,
+        "stt_ms": 1021,
+        "hook_ms": 0,
+        "llm_ttft_ms": 418,
+        "llm_ttfs_ms": 498,
+        "tts_ttfb_ms": 431,
+        "e2e_ms": 1953
+      },
+      "llm": [
+        {
+          "start_s": 17.355,
+          "ttft_ms": 417,
+          "duration_ms": 609,
+          "prompt_tokens": 498,
+          "completion_tokens": 18,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.26,
+      "state": "listening"
+    },
+    {
+      "t_s": 0.96,
+      "state": "speaking"
+    },
+    {
+      "t_s": 4.512,
+      "state": "listening"
+    },
+    {
+      "t_s": 17.387,
+      "state": "thinking"
+    },
+    {
+      "t_s": 18.284,
+      "state": "speaking"
+    },
+    {
+      "t_s": 22.177,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 30.416,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}

@@ -22,7 +22,7 @@ function serveData(req: IncomingMessage, res: ServerResponse) {
         res.setHeader("content-type", "application/json");
         try {
           const one = url.match(/^\/calls\/([\w-]+)$/);
-          if (url === "/calls") body = loadCalls(path.join(DATA, "calls"));
+          if (url === "/calls") body = loadCalls(path.join(DATA, "calls"), path.resolve(__dirname, "../agent/scenarios.json"));
           else if (one) body = loadCall(path.join(DATA, "calls"), one[1]);
           else if (url === "/evals") body = loadEvals(path.join(DATA, "evals"));
         } catch (e) {

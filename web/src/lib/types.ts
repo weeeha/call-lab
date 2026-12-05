@@ -81,6 +81,7 @@ export interface CallSummary {
   outcome: Outcome;
   turns: number;
   slowest_reply_ms: number | null;
+  replies_ms: number[]; // every timed reply in the call, in turn order
   tool_errors: number;
   errors: number;
 }
@@ -99,6 +100,7 @@ export interface Criterion {
 export interface EvalResult {
   scenario: string;
   version: string;
+  run?: number; // 1 to N with evals.py --repeat N; absent in runs recorded before repeats existed
   call_id: string | null;
   pass: boolean | null;
   criteria: Criterion[];
@@ -110,7 +112,9 @@ export interface EvalRun {
   started_at: string;
   finished_at?: string;
   versions: string[];
+  repeat?: number; // calls per scenario and version
   scenarios: { id: string; title: string; rubric: string[]; fault: string }[];
   load_avg_start: number | null;
+  note?: string; // what went wrong during the run, written by hand after it
   results: EvalResult[];
 }

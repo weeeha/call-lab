@@ -35,15 +35,26 @@ export function summarize(c: Call): CallSummary {
     outcome: c.outcome,
     turns: c.turns.length,
     slowest_reply_ms: replies.length ? Math.max(...replies) : null,
+    replies_ms: replies,
     tool_errors: c.turns.reduce((n, t) => n + t.tools.filter((x) => x.error).length, 0),
     errors: c.errors.length,
   };
 }
 
-export function loadCalls(dir: string): { calls: CallSummary[]; skipped: Skipped[] } {
+/** Scenario ids to their titles, from the agent's own scenario file; a missing or broken file means ids are shown instead. */
+export function scenarioTitles(file: string): Record<string, string> {
+  try {
+    const list = JSON.parse(fs.readFileSync(file, "utf8")) as { id: string; title: string }[];
+    return Object.fromEntries(list.filter((s) => s?.id && s?.title).map((s) => [s.id, s.title]));
+  } catch {
+    return {};
+  }
+}
+
+export function loadCalls(dir: string, scenariosFile?: string): { calls: CallSummary[]; skipped: Skipped[]; scenarios: Record<string, string> } {
   const { items, skipped } = readDir<Call>(dir, isCall);
   const calls = items.map(summarize).sort((a, b) => b.started_at.localeCompare(a.started_at));
-  return { calls, skipped };
+  return { calls, skipped, scenarios: scenariosFile ? scenarioTitles(scenariosFile) : {} };
 }
 
 export function loadCall(dir: string, id: string): Call | null {

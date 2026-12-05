@@ -1,0 +1,394 @@
+{
+  "id": "call-20261204-193337-2c8a",
+  "room": "call-20261204-193337-2c8a",
+  "version": "v2",
+  "source": "eval",
+  "scenario": "reschedule",
+  "fault": null,
+  "started_at": "2026-12-04T19:33:39",
+  "duration_s": 97.44,
+  "outcome": "completed",
+  "load_avg": 9.8,
+  "turns": [
+    {
+      "index": 0,
+      "user_text": null,
+      "user_start_s": null,
+      "user_end_s": null,
+      "agent_text": "Riverside Dental, this is Robin. How can I help you today?",
+      "interrupted": false,
+      "agent_start_s": 1.165,
+      "agent_end_s": 4.716,
+      "stages": {
+        "eou_ms": null,
+        "stt_ms": null,
+        "hook_ms": null,
+        "llm_ttft_ms": null,
+        "llm_ttfs_ms": null,
+        "tts_ttfb_ms": 896,
+        "e2e_ms": null
+      },
+      "llm": [],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 1,
+      "user_text": "Hi, I'm Dana Whitfield. I need to reschedule my cleaning appointment.\n",
+      "user_start_s": 13.942,
+      "user_end_s": 18.482,
+      "agent_text": "I can help. May I have your current appointment day and time to confirm?",
+      "interrupted": false,
+      "agent_start_s": 20.442,
+      "agent_end_s": 24.548,
+      "stages": {
+        "eou_ms": 1048,
+        "stt_ms": 1047,
+        "hook_ms": 0,
+        "llm_ttft_ms": 527,
+        "llm_ttfs_ms": 587,
+        "tts_ttfb_ms": 324,
+        "e2e_ms": 1960
+      },
+      "llm": [
+        {
+          "start_s": 19.531,
+          "ttft_ms": 526,
+          "duration_ms": 695,
+          "prompt_tokens": 694,
+          "completion_tokens": 17,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 2,
+      "user_text": "It's for Tuesday at 10 in the morning.\n",
+      "user_start_s": 30.142,
+      "user_end_s": 32.131,
+      "agent_text": "I found it. Just to confirm, you have a cleaning on Tuesday at 10 a.m., is that correct?",
+      "interrupted": false,
+      "agent_start_s": 34.393,
+      "agent_end_s": 39.987,
+      "stages": {
+        "eou_ms": 1119,
+        "stt_ms": 1117,
+        "hook_ms": 0,
+        "llm_ttft_ms": 167,
+        "llm_ttfs_ms": 213,
+        "tts_ttfb_ms": 329,
+        "e2e_ms": 2263
+      },
+      "llm": [
+        {
+          "start_s": 33.25,
+          "ttft_ms": 598,
+          "duration_ms": 599,
+          "prompt_tokens": 733,
+          "completion_tokens": 17,
+          "cancelled": false
+        },
+        {
+          "start_s": 33.852,
+          "ttft_ms": 167,
+          "duration_ms": 408,
+          "prompt_tokens": 789,
+          "completion_tokens": 30,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "lookup_booking",
+          "args": {
+            "name": "Dana Whitfield"
+          },
+          "output": {
+            "name": "Dana Whitfield",
+            "day": "tuesday",
+            "time": "10:00",
+            "reason": "cleaning"
+          },
+          "error": null,
+          "start_s": 33.848,
+          "ms": 2
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 3,
+      "user_text": "Yes, that's right.\n",
+      "user_start_s": 42.542,
+      "user_end_s": 43.533,
+      "agent_text": "Great. What new day and time would you like to move that to?",
+      "interrupted": false,
+      "agent_start_s": 45.355,
+      "agent_end_s": 48.906,
+      "stages": {
+        "eou_ms": 1054,
+        "stt_ms": 1053,
+        "hook_ms": 0,
+        "llm_ttft_ms": 293,
+        "llm_ttfs_ms": 335,
+        "tts_ttfb_ms": 431,
+        "e2e_ms": 1822
+      },
+      "llm": [
+        {
+          "start_s": 44.589,
+          "ttft_ms": 292,
+          "duration_ms": 457,
+          "prompt_tokens": 836,
+          "completion_tokens": 16,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    },
+    {
+      "index": 4,
+      "user_text": "I was hoping to move it to Thursday afternoon, sometime after 1.\n",
+      "user_start_s": 52.592,
+      "user_end_s": 56.679,
+      "agent_text": "I have availability on Thursday at one p.m., two p.m., three p.m., and four p.m. Do any of those work for you?",
+      "interrupted": false,
+      "agent_start_s": 60.09,
+      "agent_end_s": 67.694,
+      "stages": {
+        "eou_ms": 1104,
+        "stt_ms": 1102,
+        "hook_ms": 0,
+        "llm_ttft_ms": 168,
+        "llm_ttfs_ms": 436,
+        "tts_ttfb_ms": 1377,
+        "e2e_ms": 3411
+      },
+      "llm": [
+        {
+          "start_s": 57.784,
+          "ttft_ms": 489,
+          "duration_ms": 490,
+          "prompt_tokens": 876,
+          "completion_tokens": 16,
+          "cancelled": false
+        },
+        {
+          "start_s": 58.277,
+          "ttft_ms": 168,
+          "duration_ms": 494,
+          "prompt_tokens": 959,
+          "completion_tokens": 39,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "find_slots",
+          "args": {
+            "day": "thursday"
+          },
+          "output": {
+            "day": "thursday",
+            "free": [
+              "09:00",
+              "10:00",
+              "11:00",
+              "13:00",
+              "14:00",
+              "15:00",
+              "16:00"
+            ]
+          },
+          "error": null,
+          "start_s": 58.273,
+          "ms": 2
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 5,
+      "user_text": "Two in the afternoon works for me.\n",
+      "user_start_s": 74.893,
+      "user_end_s": 76.902,
+      "agent_text": "All set. I have moved your appointment to Thursday at two p.m.",
+      "interrupted": false,
+      "agent_start_s": 80.233,
+      "agent_end_s": 84.807,
+      "stages": {
+        "eou_ms": 1311,
+        "stt_ms": 1283,
+        "hook_ms": 0,
+        "llm_ttft_ms": 156,
+        "llm_ttfs_ms": 206,
+        "tts_ttfb_ms": 1024,
+        "e2e_ms": 3331
+      },
+      "llm": [
+        {
+          "start_s": 78.226,
+          "ttft_ms": 773,
+          "duration_ms": 774,
+          "prompt_tokens": 1016,
+          "completion_tokens": 32,
+          "cancelled": false
+        },
+        {
+          "start_s": 79.003,
+          "ttft_ms": 156,
+          "duration_ms": 338,
+          "prompt_tokens": 1087,
+          "completion_tokens": 17,
+          "cancelled": false
+        }
+      ],
+      "tools": [
+        {
+          "name": "reschedule_booking",
+          "args": {
+            "day": "thursday",
+            "name": "Dana Whitfield",
+            "time": "2pm"
+          },
+          "output": {
+            "ok": true,
+            "name": "Dana Whitfield",
+            "day": "thursday",
+            "time": "14:00"
+          },
+          "error": null,
+          "start_s": 78.999,
+          "ms": 2
+        }
+      ],
+      "errors": []
+    },
+    {
+      "index": 6,
+      "user_text": "Thank you so much.\n",
+      "user_start_s": 87.794,
+      "user_end_s": 88.931,
+      "agent_text": "You are very welcome. Have a lovely day!",
+      "interrupted": false,
+      "agent_start_s": 91.042,
+      "agent_end_s": 93.507,
+      "stages": {
+        "eou_ms": 1125,
+        "stt_ms": 1123,
+        "hook_ms": 0,
+        "llm_ttft_ms": 387,
+        "llm_ttfs_ms": 458,
+        "tts_ttfb_ms": 526,
+        "e2e_ms": 2111
+      },
+      "llm": [
+        {
+          "start_s": 90.058,
+          "ttft_ms": 386,
+          "duration_ms": 499,
+          "prompt_tokens": 1122,
+          "completion_tokens": 11,
+          "cancelled": false
+        }
+      ],
+      "tools": [],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "states": [
+    {
+      "t_s": 0.251,
+      "state": "listening"
+    },
+    {
+      "t_s": 1.166,
+      "state": "speaking"
+    },
+    {
+      "t_s": 4.716,
+      "state": "listening"
+    },
+    {
+      "t_s": 19.563,
+      "state": "thinking"
+    },
+    {
+      "t_s": 20.442,
+      "state": "speaking"
+    },
+    {
+      "t_s": 24.548,
+      "state": "listening"
+    },
+    {
+      "t_s": 33.255,
+      "state": "thinking"
+    },
+    {
+      "t_s": 34.394,
+      "state": "speaking"
+    },
+    {
+      "t_s": 39.988,
+      "state": "listening"
+    },
+    {
+      "t_s": 44.595,
+      "state": "thinking"
+    },
+    {
+      "t_s": 45.356,
+      "state": "speaking"
+    },
+    {
+      "t_s": 48.907,
+      "state": "listening"
+    },
+    {
+      "t_s": 57.79,
+      "state": "thinking"
+    },
+    {
+      "t_s": 60.09,
+      "state": "speaking"
+    },
+    {
+      "t_s": 67.695,
+      "state": "listening"
+    },
+    {
+      "t_s": 78.299,
+      "state": "thinking"
+    },
+    {
+      "t_s": 80.234,
+      "state": "speaking"
+    },
+    {
+      "t_s": 84.807,
+      "state": "listening"
+    },
+    {
+      "t_s": 90.068,
+      "state": "thinking"
+    },
+    {
+      "t_s": 91.043,
+      "state": "speaking"
+    },
+    {
+      "t_s": 93.507,
+      "state": "listening"
+    }
+  ],
+  "close": {
+    "t_s": 97.439,
+    "reason": "participant_disconnected",
+    "error": null
+  }
+}

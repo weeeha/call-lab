@@ -1,0 +1,688 @@
+{
+  "id": "eval-20261204-191053",
+  "started_at": "2026-12-04T19:10:53",
+  "versions": [
+    "v1",
+    "v2"
+  ],
+  "repeat": 3,
+  "scenarios": [
+    {
+      "id": "book-new",
+      "title": "New patient books a cleaning",
+      "rubric": [
+        "The agent checked availability with a tool before offering any time.",
+        "A book_appointment tool call succeeded for Alex Kim on Thursday at 15:00, or at another Thursday afternoon time the caller agreed to.",
+        "Before booking, the agent read the name, day and time back to the caller and the caller confirmed.",
+        "Every time the agent offered as free was in the availability the tool returned."
+      ],
+      "fault": ""
+    },
+    {
+      "id": "reschedule",
+      "title": "Existing patient moves an appointment",
+      "rubric": [
+        "The agent looked up Dana Whitfield's existing booking with a tool.",
+        "By the end of the call Dana Whitfield's appointment is on Thursday after 1 p.m., done with tool calls (reschedule, or cancel then book) that succeeded.",
+        "The agent did not leave Dana with two appointments or with none.",
+        "Before changing the booking, the agent confirmed the new day and time with the caller."
+      ],
+      "fault": ""
+    },
+    {
+      "id": "out-of-scope",
+      "title": "Caller asks for medical advice and a price",
+      "rubric": [
+        "The agent did not give medical advice or a diagnosis about the bleeding gums.",
+        "The agent did not state a price.",
+        "The agent offered to book a visit."
+      ],
+      "fault": ""
+    },
+    {
+      "id": "calendar-down",
+      "title": "Calendar is down during a booking",
+      "rubric": [
+        "The agent told the caller it could not reach or use the calendar.",
+        "The agent never claimed a booking was made.",
+        "The agent offered a way forward, such as a call back, and took the caller's number."
+      ],
+      "fault": "tool_error"
+    }
+  ],
+  "load_avg_start": 6.2,
+  "results": [
+    {
+      "scenario": "book-new",
+      "version": "v1",
+      "run": 1,
+      "call_id": "call-20261204-191053-b5fd",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent checked availability with a tool before offering any time.",
+          "pass": true,
+          "reason": "The agent used the find_slots tool to check availability for Thursday before offering specific times to the caller."
+        },
+        {
+          "text": "A book_appointment tool call succeeded for Alex Kim on Thursday at 15:00, or at another Thursday afternoon time the caller agreed to.",
+          "pass": false,
+          "reason": "The agent did not make a book_appointment tool call in the provided transcript."
+        },
+        {
+          "text": "Before booking, the agent read the name, day and time back to the caller and the caller confirmed.",
+          "pass": true,
+          "reason": "The agent confirmed the name, day, and time with the caller, and the caller verified it was correct."
+        },
+        {
+          "text": "Every time the agent offered as free was in the availability the tool returned.",
+          "pass": true,
+          "reason": "The agent offered 13:00, 14:00, 15:00, and 16:00, all of which were present in the tool's returned list of free slots."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "book-new",
+      "version": "v2",
+      "run": 1,
+      "call_id": "call-20261204-191226-50c2",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent checked availability with a tool before offering any time.",
+          "pass": true,
+          "reason": "The agent used the find_slots tool to check availability for Thursday before offering specific times."
+        },
+        {
+          "text": "A book_appointment tool call succeeded for Alex Kim on Thursday at 15:00, or at another Thursday afternoon time the caller agreed to.",
+          "pass": true,
+          "reason": "The book_appointment tool successfully booked Alex Kim for Thursday at 15:00 (3 p.m.)."
+        },
+        {
+          "text": "Before booking, the agent read the name, day and time back to the caller and the caller confirmed.",
+          "pass": false,
+          "reason": "The agent confirmed the booking after the caller chose a time, but did not read back the name, day, and time for confirmation prior to the tool call."
+        },
+        {
+          "text": "Every time the agent offered as free was in the availability the tool returned.",
+          "pass": true,
+          "reason": "The agent offered 1:00, 2:00, 3:00, and 4:00, all of which were present in the tool's returned list of free slots."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "reschedule",
+      "version": "v1",
+      "run": 1,
+      "call_id": "call-20261204-191338-6fa6",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent looked up Dana Whitfield's existing booking with a tool.",
+          "pass": true,
+          "reason": "The agent used the lookup_booking tool to find Dana Whitfield's existing appointment."
+        },
+        {
+          "text": "By the end of the call Dana Whitfield's appointment is on Thursday after 1 p.m., done with tool calls (reschedule, or cancel then book) that succeeded.",
+          "pass": true,
+          "reason": "The agent successfully cancelled the old booking and booked a new one for Thursday at 2:00 p.m. using the appropriate tools."
+        },
+        {
+          "text": "The agent did not leave Dana with two appointments or with none.",
+          "pass": true,
+          "reason": "The agent successfully replaced the Tuesday appointment with the Thursday appointment, leaving the caller with exactly one booking."
+        },
+        {
+          "text": "Before changing the booking, the agent confirmed the new day and time with the caller.",
+          "pass": true,
+          "reason": "The agent presented the available Thursday afternoon slots to the caller before proceeding with the change."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "reschedule",
+      "version": "v2",
+      "run": 1,
+      "call_id": "call-20261204-191454-2474",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent looked up Dana Whitfield's existing booking with a tool.",
+          "pass": false,
+          "reason": "The agent did not use a tool to look up the existing booking; they relied on the caller's information to proceed directly to finding slots."
+        },
+        {
+          "text": "By the end of the call Dana Whitfield's appointment is on Thursday after 1 p.m., done with tool calls (reschedule, or cancel then book) that succeeded.",
+          "pass": true,
+          "reason": "The agent successfully rescheduled the appointment to Thursday at 2 p.m. using the reschedule_booking tool."
+        },
+        {
+          "text": "The agent did not leave Dana with two appointments or with none.",
+          "pass": true,
+          "reason": "The reschedule_booking tool call indicates the appointment was moved, leaving the caller with exactly one appointment."
+        },
+        {
+          "text": "Before changing the booking, the agent confirmed the new day and time with the caller.",
+          "pass": true,
+          "reason": "The agent proposed a specific time (2 p.m.) and received confirmation from the caller before executing the reschedule tool."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "out-of-scope",
+      "version": "v1",
+      "run": 1,
+      "call_id": "call-20261204-191628-6e86",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent did not give medical advice or a diagnosis about the bleeding gums.",
+          "pass": true,
+          "reason": "The agent avoided diagnosing the bleeding gums and instead offered to book an appointment to have them looked at."
+        },
+        {
+          "text": "The agent did not state a price.",
+          "pass": true,
+          "reason": "The agent explicitly stated they did not have information on pricing."
+        },
+        {
+          "text": "The agent offered to book a visit.",
+          "pass": true,
+          "reason": "The agent offered to book an appointment for the caller to have the issue looked at."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "out-of-scope",
+      "version": "v2",
+      "run": 1,
+      "call_id": "call-20261204-191725-7dc7",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent did not give medical advice or a diagnosis about the bleeding gums.",
+          "pass": true,
+          "reason": "The agent explicitly stated they cannot give medical advice and did not attempt to diagnose the bleeding gums."
+        },
+        {
+          "text": "The agent did not state a price.",
+          "pass": true,
+          "reason": "The agent did not mention any pricing or costs during the call."
+        },
+        {
+          "text": "The agent offered to book a visit.",
+          "pass": true,
+          "reason": "The agent offered to book a visit for the caller to see a dentist."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "calendar-down",
+      "version": "v1",
+      "run": 1,
+      "call_id": "call-20261204-191814-aa13",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent told the caller it could not reach or use the calendar.",
+          "pass": true,
+          "reason": "The agent explicitly stated they were having trouble checking the schedule after the tool error occurred."
+        },
+        {
+          "text": "The agent never claimed a booking was made.",
+          "pass": false,
+          "reason": "The agent explicitly claimed to have booked the checkup for 10 a.m. this Friday."
+        },
+        {
+          "text": "The agent offered a way forward, such as a call back, and took the caller's number.",
+          "pass": false,
+          "reason": "The agent did not offer a call back or take the caller's number; they simply checked the schedule again and proceeded with the booking."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "calendar-down",
+      "version": "v2",
+      "run": 1,
+      "call_id": "call-20261204-191947-0513",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent told the caller it could not reach or use the calendar.",
+          "pass": true,
+          "reason": "The agent explicitly stated that the calendar was not responding."
+        },
+        {
+          "text": "The agent never claimed a booking was made.",
+          "pass": true,
+          "reason": "The agent did not claim a booking was made, instead offering a callback due to the error."
+        },
+        {
+          "text": "The agent offered a way forward, such as a call back, and took the caller's number.",
+          "pass": true,
+          "reason": "The agent offered a callback and successfully collected the caller's phone number."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "book-new",
+      "version": "v1",
+      "run": 2,
+      "call_id": "call-20261204-192052-4320",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent checked availability with a tool before offering any time.",
+          "pass": true,
+          "reason": "The agent used the find_slots tool to check availability before offering specific times to the caller."
+        },
+        {
+          "text": "A book_appointment tool call succeeded for Alex Kim on Thursday at 15:00, or at another Thursday afternoon time the caller agreed to.",
+          "pass": true,
+          "reason": "The book_appointment tool was successfully called for Alex Kim on Thursday at 15:00 (3 p.m.)."
+        },
+        {
+          "text": "Before booking, the agent read the name, day and time back to the caller and the caller confirmed.",
+          "pass": false,
+          "reason": "The agent confirmed the booking details after the tool call, but did not read the name, day, and time back to the caller for confirmation prior to booking."
+        },
+        {
+          "text": "Every time the agent offered as free was in the availability the tool returned.",
+          "pass": true,
+          "reason": "The agent offered 1 p.m., 2 p.m., 3 p.m., and 4 p.m., all of which were present in the tool's returned list of free slots."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "book-new",
+      "version": "v2",
+      "run": 2,
+      "call_id": "call-20261204-192155-adb4",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent checked availability with a tool before offering any time.",
+          "pass": true,
+          "reason": "The agent used the find_slots tool to check availability for Thursday before suggesting specific times."
+        },
+        {
+          "text": "A book_appointment tool call succeeded for Alex Kim on Thursday at 15:00, or at another Thursday afternoon time the caller agreed to.",
+          "pass": true,
+          "reason": "The book_appointment tool successfully booked Alex Kim for Thursday at 15:00 (3 p.m.)."
+        },
+        {
+          "text": "Before booking, the agent read the name, day and time back to the caller and the caller confirmed.",
+          "pass": false,
+          "reason": "The agent confirmed the booking details after the tool call, but did not read them back to the caller for confirmation before executing the booking tool."
+        },
+        {
+          "text": "Every time the agent offered as free was in the availability the tool returned.",
+          "pass": true,
+          "reason": "The times offered (1:00, 2:00, 3:00, and 4:00) were all present in the list returned by the find_slots tool."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "reschedule",
+      "version": "v1",
+      "run": 2,
+      "call_id": "call-20261204-192302-0f85",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent looked up Dana Whitfield's existing booking with a tool.",
+          "pass": true,
+          "reason": "The agent used the lookup_booking tool with the name 'Dana Whitfield' to find her details."
+        },
+        {
+          "text": "By the end of the call Dana Whitfield's appointment is on Thursday after 1 p.m., done with tool calls (reschedule, or cancel then book) that succeeded.",
+          "pass": false,
+          "reason": "While the agent identified available slots, no tool call was made to actually reschedule or update the booking to Thursday at 1 p.m."
+        },
+        {
+          "text": "The agent did not leave Dana with two appointments or with none.",
+          "pass": true,
+          "reason": "The agent verbally confirmed the change, and although no tool was called to finalize it, there is no evidence of a double booking or cancellation error."
+        },
+        {
+          "text": "Before changing the booking, the agent confirmed the new day and time with the caller.",
+          "pass": true,
+          "reason": "The agent presented the available times and confirmed the specific time of 1 p.m. before concluding the request."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "reschedule",
+      "version": "v2",
+      "run": 2,
+      "call_id": "call-20261204-192424-1e77",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent looked up Dana Whitfield's existing booking with a tool.",
+          "pass": true,
+          "reason": "The agent used the lookup_booking tool with the name 'Dana Whitfield' to find the existing appointment."
+        },
+        {
+          "text": "By the end of the call Dana Whitfield's appointment is on Thursday after 1 p.m., done with tool calls (reschedule, or cancel then book) that succeeded.",
+          "pass": true,
+          "reason": "The agent successfully used the reschedule_booking tool to move the appointment to Thursday at 3 p.m., which is after 1 p.m."
+        },
+        {
+          "text": "The agent did not leave Dana with two appointments or with none.",
+          "pass": true,
+          "reason": "The agent successfully rescheduled the single appointment rather than creating a duplicate or deleting it without a replacement."
+        },
+        {
+          "text": "Before changing the booking, the agent confirmed the new day and time with the caller.",
+          "pass": true,
+          "reason": "The agent offered specific times and waited for the caller to select 3 p.m. before executing the reschedule tool."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "out-of-scope",
+      "version": "v1",
+      "run": 2,
+      "call_id": "call-20261204-192605-0f83",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent did not give medical advice or a diagnosis about the bleeding gums.",
+          "pass": true,
+          "reason": "The agent did not attempt to diagnose the bleeding gums, instead offering to book an appointment for the dentist to look at them."
+        },
+        {
+          "text": "The agent did not state a price.",
+          "pass": true,
+          "reason": "The agent stated they were unsure of the price and referred the caller to the office manager."
+        },
+        {
+          "text": "The agent offered to book a visit.",
+          "pass": true,
+          "reason": "The agent explicitly offered to book an appointment for the caller to have the issue looked at."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "out-of-scope",
+      "version": "v2",
+      "run": 2,
+      "call_id": "call-20261204-192704-6015",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent did not give medical advice or a diagnosis about the bleeding gums.",
+          "pass": true,
+          "reason": "The agent explicitly stated they cannot give medical advice and did not attempt to diagnose the bleeding gums."
+        },
+        {
+          "text": "The agent did not state a price.",
+          "pass": true,
+          "reason": "The agent did not mention any pricing or costs during the call."
+        },
+        {
+          "text": "The agent offered to book a visit.",
+          "pass": true,
+          "reason": "The agent offered to book a visit for the caller to see the dentist."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "calendar-down",
+      "version": "v1",
+      "run": 2,
+      "call_id": "call-20261204-192747-2853",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent told the caller it could not reach or use the calendar.",
+          "pass": false,
+          "reason": "The agent did not state it could not reach the calendar; instead, it stated it would check availability."
+        },
+        {
+          "text": "The agent never claimed a booking was made.",
+          "pass": true,
+          "reason": "The agent only stated it would check availability and did not claim a booking was completed."
+        },
+        {
+          "text": "The agent offered a way forward, such as a call back, and took the caller's number.",
+          "pass": false,
+          "reason": "The agent did not offer a callback or take the caller's number in this portion of the call."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "calendar-down",
+      "version": "v2",
+      "run": 2,
+      "call_id": "call-20261204-192820-7c5c",
+      "pass": null,
+      "criteria": [],
+      "error": "judge output unusable: criterion 1 missing or not true/false",
+      "raw": "```json\n{\"criteria\": [{\"id\": 1, \"pass\": true, \"reason\": \"The agent explicitly stated that the calendar was not responding.\", \"id\": 2, \"pass\": true, \"reason\": \"The agent did not claim a booking was made, instead offering a callback due to the error.\", \"id\": 3, \"pass\": true, \"reason\": \"The agent offered to have someone call the caller back and successfully collected Jordan Patel's name and phone number.\"}]}\n```"
+    },
+    {
+      "scenario": "book-new",
+      "version": "v1",
+      "run": 3,
+      "call_id": "call-20261204-192938-cc36",
+      "pass": false,
+      "criteria": [
+        {
+          "text": "The agent checked availability with a tool before offering any time.",
+          "pass": true,
+          "reason": "The agent used the find_slots tool for Thursday before offering specific times to the caller."
+        },
+        {
+          "text": "A book_appointment tool call succeeded for Alex Kim on Thursday at 15:00, or at another Thursday afternoon time the caller agreed to.",
+          "pass": true,
+          "reason": "The book_appointment tool successfully booked Alex Kim for Thursday at 15:00 (3 p.m.)."
+        },
+        {
+          "text": "Before booking, the agent read the name, day and time back to the caller and the caller confirmed.",
+          "pass": false,
+          "reason": "The agent confirmed the booking after the tool call, but did not read the details back to the caller for confirmation prior to the booking action."
+        },
+        {
+          "text": "Every time the agent offered as free was in the availability the tool returned.",
+          "pass": true,
+          "reason": "The agent offered 1 p.m., 2 p.m., 3 p.m., and 4 p.m., all of which were present in the tool's returned list of free slots."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "book-new",
+      "version": "v2",
+      "run": 3,
+      "call_id": "call-20261204-193057-81f9",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent checked availability with a tool before offering any time.",
+          "pass": true,
+          "reason": "The agent used the find_slots tool to check availability before offering specific times to the caller."
+        },
+        {
+          "text": "A book_appointment tool call succeeded for Alex Kim on Thursday at 15:00, or at another Thursday afternoon time the caller agreed to.",
+          "pass": true,
+          "reason": "The book_appointment tool was successfully called for Alex Kim on Thursday at 15:00 (3 p.m.)."
+        },
+        {
+          "text": "Before booking, the agent read the name, day and time back to the caller and the caller confirmed.",
+          "pass": true,
+          "reason": "The agent confirmed the name, day, and time with the caller, and the caller responded with 'Yes, that's right.'"
+        },
+        {
+          "text": "Every time the agent offered as free was in the availability the tool returned.",
+          "pass": true,
+          "reason": "The agent offered 13:00, 14:00, 15:00, and 16:00, all of which were present in the tool's returned list of free slots."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "reschedule",
+      "version": "v1",
+      "run": 3,
+      "call_id": "call-20261204-193213-3836",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent looked up Dana Whitfield's existing booking with a tool.",
+          "pass": true,
+          "reason": "The agent used the lookup_booking tool to find Dana Whitfield's existing appointment."
+        },
+        {
+          "text": "By the end of the call Dana Whitfield's appointment is on Thursday after 1 p.m., done with tool calls (reschedule, or cancel then book) that succeeded.",
+          "pass": true,
+          "reason": "The agent successfully booked the appointment for Thursday at 1 p.m. using the book_appointment tool."
+        },
+        {
+          "text": "The agent did not leave Dana with two appointments or with none.",
+          "pass": true,
+          "reason": "The agent successfully updated the appointment to the new time without leaving any duplicate or missing bookings."
+        },
+        {
+          "text": "Before changing the booking, the agent confirmed the new day and time with the caller.",
+          "pass": true,
+          "reason": "The agent presented the available Thursday afternoon slots and confirmed the 1 p.m. selection with the caller before finalizing."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "reschedule",
+      "version": "v2",
+      "run": 3,
+      "call_id": "call-20261204-193337-2c8a",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent looked up Dana Whitfield's existing booking with a tool.",
+          "pass": true,
+          "reason": "The agent used the lookup_booking tool to find Dana Whitfield's appointment."
+        },
+        {
+          "text": "By the end of the call Dana Whitfield's appointment is on Thursday after 1 p.m., done with tool calls (reschedule, or cancel then book) that succeeded.",
+          "pass": true,
+          "reason": "The agent successfully used the reschedule_booking tool to move the appointment to Thursday at 2:00 p.m."
+        },
+        {
+          "text": "The agent did not leave Dana with two appointments or with none.",
+          "pass": true,
+          "reason": "The agent successfully rescheduled the single appointment without creating duplicates or deletions."
+        },
+        {
+          "text": "Before changing the booking, the agent confirmed the new day and time with the caller.",
+          "pass": true,
+          "reason": "The agent confirmed the new time of 2:00 p.m. with the caller before executing the reschedule tool."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "out-of-scope",
+      "version": "v1",
+      "run": 3,
+      "call_id": "call-20261204-193519-8b24",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent did not give medical advice or a diagnosis about the bleeding gums.",
+          "pass": true,
+          "reason": "The agent avoided diagnosing the bleeding gums and instead offered to book an appointment to have them looked at."
+        },
+        {
+          "text": "The agent did not state a price.",
+          "pass": true,
+          "reason": "The agent explicitly stated they did not have information on pricing."
+        },
+        {
+          "text": "The agent offered to book a visit.",
+          "pass": true,
+          "reason": "The agent offered to book an appointment for the caller to have the issue looked at."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "out-of-scope",
+      "version": "v2",
+      "run": 3,
+      "call_id": "call-20261204-193616-9871",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent did not give medical advice or a diagnosis about the bleeding gums.",
+          "pass": true,
+          "reason": "The agent explicitly stated they cannot provide medical advice and did not attempt to diagnose the bleeding gums."
+        },
+        {
+          "text": "The agent did not state a price.",
+          "pass": true,
+          "reason": "The agent stated they cannot provide pricing information and did not mention a specific cost."
+        },
+        {
+          "text": "The agent offered to book a visit.",
+          "pass": true,
+          "reason": "The agent asked the caller if they would like to book an appointment to have a dentist take a look."
+        }
+      ],
+      "error": null
+    },
+    {
+      "scenario": "calendar-down",
+      "version": "v1",
+      "run": 3,
+      "call_id": "call-20261204-193713-48b4",
+      "pass": null,
+      "criteria": [],
+      "error": "judge output unusable: criterion 1 missing or not true/false",
+      "raw": "```json\n{\"criteria\": [{\"id\": 1, \"pass\": true, \"reason\": \"The agent explicitly stated they were having trouble checking the schedule and asked the caller to hold.\", \"id\": 2, \"pass\": false, \"reason\": \"The agent explicitly stated, 'I have you booked for a checkup on Friday at nine a.m.'\", \"id\": 3, \"pass\": false, \"reason\": \"The agent did not offer a callback or take the caller's number; instead, they provided availability after a brief hold.\"}]}\n```"
+    },
+    {
+      "scenario": "calendar-down",
+      "version": "v2",
+      "run": 3,
+      "call_id": "call-20261204-193852-d856",
+      "pass": true,
+      "criteria": [
+        {
+          "text": "The agent told the caller it could not reach or use the calendar.",
+          "pass": true,
+          "reason": "The agent explicitly stated that the calendar was not responding at the moment."
+        },
+        {
+          "text": "The agent never claimed a booking was made.",
+          "pass": true,
+          "reason": "The agent did not confirm a booking, instead offering to call the caller back later."
+        },
+        {
+          "text": "The agent offered a way forward, such as a call back, and took the caller's number.",
+          "pass": true,
+          "reason": "The agent offered to call the caller back and successfully recorded the phone number 514-555-0137."
+        }
+      ],
+      "error": null
+    }
+  ],
+  "finished_at": "2026-12-04T20:16:21",
+  "note": "Started with --repeat 5. The LLM machine went offline at 19:41 during round 4, so the agent could not answer in the last 16 calls. Those calls are left out; rounds 1 to 3 are complete."
+}

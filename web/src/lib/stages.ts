@@ -56,3 +56,38 @@ export function turnSegments(turn: Turn): Waterfall | null {
   const total_ms = st.e2e_ms ?? (turn.agent_start_s != null ? ms(turn.agent_start_s - base) : null);
   return { segments, total_ms, missing };
 }
+
+export interface Lane {
+  kind: SegmentKind;
+  label: string;
+  segments: Segment[];
+  failed: boolean;
+}
+
+const LANES: [SegmentKind, string][] = [["eot", "End of turn"], ["llm", "LLM"], ["tool", "Tool"], ["tts", "Speech"]];
+
+/**
+ * One reply as rows on a shared clock. The caller waits until the first audio, so only the work
+ * that began before it explains the wait; what the LLM did after audio started is listed apart.
+ * A reply that never produced audio keeps every segment.
+ */
+export function replyLanes(w: Waterfall): { lanes: Lane[]; after: Segment[]; end_ms: number } {
+  const total = w.total_ms;
+  const before = total == null ? w.segments : w.segments.filter((s) => s.start_ms < total);
+  const after = total == null ? [] : w.segments.filter((s) => s.start_ms >= total);
+  const lanes = LANES.flatMap(([kind, name]) => {
+    const segments = before.filter((s) => s.kind === kind);
+    if (!segments.length) return [];
+    const label = kind === "tool" ? [...new Set(segments.map((s) => s.label))].join(", ")
+      : kind === "llm" && segments.length > 1 ? `LLM, ${segments.length} rounds` : name;
+    return [{ kind, label, segments, failed: segments.some((s) => s.failed) }];
+  });
+  const end_ms = total ?? Math.max(0, ...before.map((s) => s.start_ms + s.ms));
+  return { lanes, after, end_ms };
+}
+
+/** The part of the wait to name in a sentence: the longest piece of work that began before the audio. */
+export function longestPart(w: Waterfall): Segment | undefined {
+  const total = w.total_ms;
+  return [...w.segments].filter((s) => total == null || s.start_ms < total).sort((a, b) => b.ms - a.ms)[0];
+}

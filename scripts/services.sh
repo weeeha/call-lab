@@ -4,7 +4,7 @@
 #   scripts/services.sh start    start what is not running
 #   scripts/services.sh stop     stop what this script started
 #   scripts/services.sh caller   start the eval caller's model: small Gemma on this Mac (:8893)
-#   scripts/services.sh status   what is up, plus ArtPC's llama-server
+#   scripts/services.sh status   what is up, plus the LLM server at LLM_URL
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOCAL="$ROOT/.local"; LOGS="$LOCAL/logs"; mkdir -p "$LOGS"
@@ -57,6 +57,7 @@ case "${1:-status}" in
     up http://127.0.0.1:8891/ && echo "whisper-server  up   127.0.0.1:8891" || echo "whisper-server  down"
     { [ -f "$LOCAL/agent.pid" ] && kill -0 "$(cat "$LOCAL/agent.pid")" 2>/dev/null; } && echo "agent           up   pid $(cat "$LOCAL/agent.pid")" || echo "agent           down"
     up http://127.0.0.1:8893/health && echo "caller model    up   127.0.0.1:8893" || echo "caller model    down (needed for evals: scripts/services.sh caller)"
-    curl -s -m 3 http://192.168.100.2:8080/health | grep -q ok && echo "ArtPC llama     up   192.168.100.2:8080" || echo "ArtPC llama     down (the agent cannot think)";;
+    llm="${LLM_URL:-$(sed -n 's/^LLM_URL=//p' "$ROOT/.env.local" 2>/dev/null)}"; llm="${llm%/v1}"
+    curl -s -m 3 "$llm/health" | grep -q ok && echo "LLM server      up   ${llm#http://}" || echo "LLM server      down at ${llm:-LLM_URL unset} (the agent cannot think)";;
   *) echo "usage: $0 init|start|stop|status"; exit 2;;
 esac

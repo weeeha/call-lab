@@ -22,7 +22,7 @@ from livekit.plugins import openai, silero
 STT_URL = os.getenv("STT_URL", "http://127.0.0.1:8891/v1")
 # Any name except "whisper-1": that one makes the plugin ask for verbose_json.
 STT_MODEL = os.getenv("STT_MODEL", "whisper-large-v3-turbo")
-LLM_URL = os.getenv("LLM_URL", "http://192.168.100.2:8080/v1")
+LLM_URL = os.getenv("LLM_URL", "http://127.0.0.1:8080/v1")
 LLM_MODEL = os.getenv("LLM_MODEL", "gemma-4-26B-A4B-it")
 KOKORO_VOICE = os.getenv("KOKORO_VOICE", "af_heart")
 MIN_SENTENCE_LEN = int(os.getenv("MIN_SENTENCE_LEN", "5"))
